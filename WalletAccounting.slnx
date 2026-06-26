@@ -1,1 +1,24 @@
-<Solution />
+<Solution>
+  <Folder Name="/BuildingBlocks/" />
+  <Folder Name="/BuildingBlocks/Framework/">
+    <Project Path="Framework.Infrastructure/Framework.Infrastructure.csproj" />
+    <Project Path="Framework.Presentation/Framework.Presentation.csproj" />
+  </Folder>
+  <Folder Name="/BuildingBlocks/SharedKernel/">
+    <Project Path="SharedKernel.Application/SharedKernel.Application.csproj" />
+    <Project Path="SharedKernel.Domain/SharedKernel.Domain.csproj" />
+  </Folder>
+  <Folder Name="/Host/" />
+  <Folder Name="/Modules/" />
+  <Folder Name="/Modules/Accounting/" />
+  <Folder Name="/Modules/Identity/" />
+  <Folder Name="/Modules/Notification/" />
+  <Folder Name="/Modules/Wallet/">
+    <Project Path="WalletAccounting.Wallet.Appilication.Contract/WalletAccounting.Wallet.Appilication.Contract.csproj" />
+    <Project Path="WalletAccounting.Wallet.Application/WalletAccounting.Wallet.Application.csproj" />
+    <Project Path="WalletAccounting.Wallet.Domain/WalletAccounting.Wallet.Domain.csproj" />
+    <Project Path="WalletAccounting.Wallet.Infrastructure/WalletAccounting.Wallet.Infrastructure.csproj" />
+    <Project Path="WalletAccounting.Wallet.Presnetation/WalletAccounting.Wallet.Presnetation.csproj" />
+  </Folder>
+  <Folder Name="/Tests/" />
+</Solution>

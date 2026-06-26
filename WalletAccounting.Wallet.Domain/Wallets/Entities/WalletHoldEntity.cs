@@ -1,0 +1,79 @@
+﻿using SharedKernel.Domain.Primitives;
+using SharedKernel.Domain.Results;
+using WalletAccounting.Wallet.Domain.Wallets.Enums;
+using WalletAccounting.Wallet.Domain.Wallets.ValueObjects;
+
+namespace WalletAccounting.Wallet.Domain.Wallets.Entities;
+
+/// <summary>
+/// It is used for scenarios such as staged withdrawals, purchases, reserve amounts, or foreign payments.
+/// </summary>
+internal sealed class WalletHoldEntity : EntityBase<Guid>
+{
+    public Guid WalletId { get; private set; }
+
+    public Money Amount { get; private set; } = null!;
+
+    public TransactionReference Reference { get; private set; } = null!;
+
+    public WalletHoldStatus Status { get; private set; }
+
+    public DateTime PlacedOnUtc { get; private set; }
+
+    public DateTime? ReleasedOnUtc { get; private set; }
+
+    public DateTime? CapturedOnUtc { get; private set; }
+
+    public DateTime? ExpiresOnUtc { get; private set; }
+
+    private WalletHoldEntity(
+        Guid id,
+        Guid walletId,
+        Money amount,
+        TransactionReference reference,
+        DateTime placedOnUtc,
+        DateTime? expiresOnUtc)
+    {
+        Id = id;
+        WalletId = walletId;
+        Amount = amount;
+        Reference = reference;
+        Status = WalletHoldStatus.Active;
+        PlacedOnUtc = placedOnUtc;
+        ExpiresOnUtc = expiresOnUtc;
+    }
+
+    // public static WalletHoldEntity Place(
+    //     Guid walletId,
+    //     Money amount,
+    //     TransactionReference reference,
+    //     DateTime placedOnUtc,
+    //     DateTime? expiresOnUtc = null)
+    // {
+    //     
+    // }
+
+    public void Release(DateTime releasedOnUtc)
+    {
+        if (Status != WalletHoldStatus.Active)
+            throw new InvalidOperationException("Only active holds can be released.");
+
+        Status = WalletHoldStatus.Released;
+        ReleasedOnUtc = releasedOnUtc;
+    }
+
+    public void Capture(DateTime capturedOnUtc)
+    {
+        if (Status != WalletHoldStatus.Active)
+            throw new InvalidOperationException("Only active holds can be captured.");
+
+        Status = WalletHoldStatus.Captured;
+        CapturedOnUtc = capturedOnUtc;
+    }
+    
+    
+    public override Result EnsureInvariants()
+    {
+        throw new NotImplementedException();
+    }
+}
