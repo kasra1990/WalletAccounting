@@ -1,0 +1,18 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <RootNamespace>WalletAccounting.Wallet.Application.Contract</RootNamespace>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <Folder Include="Wallets\Queries\" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\SharedKernel.Application\SharedKernel.Application.csproj" />
+    </ItemGroup>
+
+</Project>

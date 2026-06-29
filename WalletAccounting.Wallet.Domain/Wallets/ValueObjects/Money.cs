@@ -12,6 +12,11 @@ internal sealed record Money
     public decimal Amount { get; }
     public CurrencyCode CurrencyCode { get; }
 
+    public bool IsPositive => Amount > 0;
+    public bool IsZero => Amount == 0;
+
+    public static Money Zero(CurrencyCode currencyCode) => new(0,currencyCode);
+
     private Money(decimal amount, CurrencyCode currencyCode)
     {
         Amount = amount;

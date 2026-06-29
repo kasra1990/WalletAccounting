@@ -1,5 +1,6 @@
 ﻿using SharedKernel.Domain.Primitives;
 using SharedKernel.Domain.Results;
+using SharedKernel.Domain.Rules.Invariant;
 using WalletAccounting.Wallet.Domain.Wallets.Enums;
 using WalletAccounting.Wallet.Domain.Wallets.ValueObjects;
 
@@ -62,8 +63,8 @@ internal sealed class WalletTransactionEntity : EntityBase<Guid>
         occurredOnUtc);
 
 
-    public override Result EnsureInvariants()
-    {
-        throw new NotImplementedException();
-    }
+    public override Result EnsureInvariants() =>
+        InvariantChain
+            .For(this)
+            .EnsureValid();
 }

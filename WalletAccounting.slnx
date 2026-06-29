@@ -14,7 +14,7 @@
   <Folder Name="/Modules/Identity/" />
   <Folder Name="/Modules/Notification/" />
   <Folder Name="/Modules/Wallet/">
-    <Project Path="WalletAccounting.Wallet.Appilication.Contract/WalletAccounting.Wallet.Appilication.Contract.csproj" />
+    <Project Path="WalletAccounting.Wallet.Application.Contract/WalletAccounting.Wallet.Application.Contract.csproj" />
     <Project Path="WalletAccounting.Wallet.Application/WalletAccounting.Wallet.Application.csproj" />
     <Project Path="WalletAccounting.Wallet.Domain/WalletAccounting.Wallet.Domain.csproj" />
     <Project Path="WalletAccounting.Wallet.Infrastructure/WalletAccounting.Wallet.Infrastructure.csproj" />

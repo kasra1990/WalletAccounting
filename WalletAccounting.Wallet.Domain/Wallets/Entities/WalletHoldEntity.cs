@@ -1,5 +1,6 @@
 ﻿using SharedKernel.Domain.Primitives;
 using SharedKernel.Domain.Results;
+using SharedKernel.Domain.Rules.Invariant;
 using WalletAccounting.Wallet.Domain.Wallets.Enums;
 using WalletAccounting.Wallet.Domain.Wallets.ValueObjects;
 
@@ -43,15 +44,26 @@ internal sealed class WalletHoldEntity : EntityBase<Guid>
         ExpiresOnUtc = expiresOnUtc;
     }
 
-    // public static WalletHoldEntity Place(
-    //     Guid walletId,
-    //     Money amount,
-    //     TransactionReference reference,
-    //     DateTime placedOnUtc,
-    //     DateTime? expiresOnUtc = null)
-    // {
-    //     
-    // }
+    public static WalletHoldEntity Place(
+        Guid walletId,
+        Money amount,
+        TransactionReference reference,
+        DateTime placedOnUtc,
+        DateTime? expiresOnUtc = null)
+    {
+        
+        if (!amount.IsPositive)
+            throw new InvalidOperationException("Hold amount must be positive.");
+
+        return new WalletHoldEntity(
+            Guid.NewGuid(),
+            walletId,
+            amount,
+            reference,
+            placedOnUtc,
+            expiresOnUtc);
+        
+    }
 
     public void Release(DateTime releasedOnUtc)
     {
@@ -70,10 +82,10 @@ internal sealed class WalletHoldEntity : EntityBase<Guid>
         Status = WalletHoldStatus.Captured;
         CapturedOnUtc = capturedOnUtc;
     }
-    
-    
-    public override Result EnsureInvariants()
-    {
-        throw new NotImplementedException();
-    }
+
+
+    public override Result EnsureInvariants() =>
+        InvariantChain
+            .For(this)
+            .EnsureValid();
 }
