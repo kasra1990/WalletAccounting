@@ -1,16 +1,45 @@
-﻿using SharedKernel.Application.Abstractions.Mediator;
+﻿using Framework.Infrastructure.Abstraction;
+using SharedKernel.Application.Abstractions.Identity;
+using SharedKernel.Application.Abstractions.Mediator;
 using SharedKernel.Domain.Results;
 using WalletAccounting.Wallet.Application.Contract.Wallets.Commands;
 using WalletAccounting.Wallet.Application.Contract.Wallets.Dtos;
 using WalletAccounting.Wallet.Domain.Wallets;
+using WalletAccounting.Wallet.Domain.Wallets.Entities;
+using WalletAccounting.Wallet.Domain.Wallets.Errors;
+using WalletAccounting.Wallet.Domain.Wallets.ValueObjects;
 
 namespace WalletAccounting.Wallet.Application.Wallets.CommandsHandler;
 
-internal sealed class CreateWalletCommandHandler(IWalletRepository repository)
-    : ICommandHandler<CreateWalletCommand, CreateWalletResponse>
+internal sealed class CreateWalletCommandHandler(
+    IWalletRepository repository,
+    IIdGenerator<Guid> idGenerator)
+    : ICommandHandler<CreateWalletCommand, CreateWalletResult>
 {
-    public Task<Result<CreateWalletResponse>> Handle(CreateWalletCommand request, CancellationToken cancellationToken)
+    public async Task<Result<CreateWalletResult>> Handle(CreateWalletCommand request,
+        CancellationToken cancellationToken)
     {
-        //
+        var walletId = WalletId.Create(idGenerator.NewId()).Value;
+        var currency = CurrencyCode.FromCode(request.CurrencyCode);
+
+        if (currency.IsFailure) return Result<CreateWalletResult>.Failure(currency.Error);
+
+        var alreadyExist = await repository.ExistsByUserAndCurrencyIdAsync(
+            request.UserId,
+            currency.Value.Value,
+            cancellationToken
+        );
+
+        if (alreadyExist) return Result<CreateWalletResult>.Failure(WalletErrors.Wallet.Exist);
+
+        var wallet = WalletAggregate.Create(
+            walletId,
+            request.UserId,
+            currency.Value.Value,
+            DateTime.UtcNow);
+        
+        await repository.AddAsync(wallet, cancellationToken);
+        
+        return Result<CreateWalletResult>.Success(new CreateWalletResult(walletId.Value));
     }
 }

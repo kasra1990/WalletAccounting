@@ -11,8 +11,8 @@ internal sealed record CurrencyCode
 
     private CurrencyCode(string value) => Value = value;
 
-    public static Result<CurrencyCode> Create(string v) =>
-        ValueObjectFactory.Create(v, CurrencyCodeRules.Validate, p => new CurrencyCode(p));
+    public static Result<CurrencyCode> FromCode(string code) =>
+        ValueObjectFactory.Create(code, CurrencyCodeRules.Validate, p => new CurrencyCode(p));
 
     public static CurrencyCode IRR => new("IRR");
     public static CurrencyCode USD => new("USD");

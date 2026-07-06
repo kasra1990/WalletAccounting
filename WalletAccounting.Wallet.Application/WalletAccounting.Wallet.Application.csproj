@@ -1,0 +1,16 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\Framework.Infrastructure\Framework.Infrastructure.csproj" />
+      <ProjectReference Include="..\SharedKernel.Application\SharedKernel.Application.csproj" />
+      <ProjectReference Include="..\WalletAccounting.Wallet.Application.Contract\WalletAccounting.Wallet.Application.Contract.csproj" />
+      <ProjectReference Include="..\WalletAccounting.Wallet.Domain\WalletAccounting.Wallet.Domain.csproj" />
+    </ItemGroup>
+
+</Project>

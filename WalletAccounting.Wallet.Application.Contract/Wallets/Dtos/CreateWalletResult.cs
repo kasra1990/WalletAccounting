@@ -1,3 +1,3 @@
 ﻿namespace WalletAccounting.Wallet.Application.Contract.Wallets.Dtos;
 
-public record CreateWalletResult();
+public record CreateWalletResult(Guid Id);

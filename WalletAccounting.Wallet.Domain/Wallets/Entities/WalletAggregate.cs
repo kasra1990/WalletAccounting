@@ -1,20 +1,23 @@
 ﻿using SharedKernel.Domain.Abstractions;
 using SharedKernel.Domain.Primitives;
 using SharedKernel.Domain.Results;
+using SharedKernel.Domain.Rules.Domain;
+using SharedKernel.Domain.Rules.Invariant;
 using WalletAccounting.Wallet.Domain.Wallets.Enums;
+using WalletAccounting.Wallet.Domain.Wallets.Errors;
 using WalletAccounting.Wallet.Domain.Wallets.Events;
+using WalletAccounting.Wallet.Domain.Wallets.Rules.Invariants;
 using WalletAccounting.Wallet.Domain.Wallets.ValueObjects;
 
 namespace WalletAccounting.Wallet.Domain.Wallets.Entities;
 
-internal class WalletAggregate : AggregateRoot<Guid>
+internal class WalletAggregate : AuditableAggregateRoot<WalletId>
 {
     public Guid UserId { get; private set; }
     public CurrencyCode Currency { get; private set; }
     public Money AvailableBalance { get; private set; }
     public Money HeldBalance { get; private set; }
     public WalletStatus Status { get; private set; }
-    public DateTime CreatedOnUtc { get; private set; }
     public DateTime? ClosedOnUtc { get; private set; }
     public byte[] RowVersion { get; private set; }
 
@@ -26,224 +29,196 @@ internal class WalletAggregate : AggregateRoot<Guid>
 
     public Money TotalBalance => AvailableBalance + HeldBalance;
 
-    private WalletAggregate(){}
-
-    private WalletAggregate(Guid id, Guid userId, CurrencyCode currency, DateTime createdOnUtc)
+    private WalletAggregate()
     {
-        Id = id;
-        UserId = userId;
-        Currency = currency;
-        AvailableBalance = Money.Zero(currency);
-        HeldBalance = Money.Zero(currency);
-        Status = WalletStatus.Active;
-        CreatedOnUtc = createdOnUtc;
     }
+
+
+    public override Result EnsureInvariants() =>
+        InvariantChain
+            .For(this)
+            .Include(new BalanceCanNotNegativeRule())
+            .IncludeNested(_transactions.ToArray())
+            .IncludeNested(_holds.ToArray())
+            .EnsureValid();
+
+
+    public static WalletAggregate Create(WalletId walletId, Guid userId, string currencyCode, DateTime createdOnUtc)
+    {
+        var wallet = new WalletAggregate();
+
+        wallet.RaiseEvent(new WalletCreatedDomainEvent(
+            walletId.Value,
+            userId,
+            currencyCode,
+            createdOnUtc,
+            1)
+        );
+        return wallet;
+    }
+
+    public Result Deposit(Money amount, TransactionReference reference, DateTime occurredOnUtc) =>
+        ValidationChain
+            .For((amount, reference))
+            .Ensure(v => v.amount.IsPositive, WalletErrors.Wallet.DepositAmountMustBePositive)
+            .Bind(_ => DomainRuleChain
+                .For(this)
+                .Transition(new WalletMustBeActiveRule())
+                .Transition(new CurrencyMustMatchRule(amount.CurrencyCode))
+                .EnsureValid()
+            ).Tap(_ => RaiseEvent(new WalletDepositedDomainEvent(
+                Id.Value,
+                UserId,
+                amount.Amount,
+                amount.CurrencyCode.Value,
+                reference.Value,
+                occurredOnUtc,
+                Version + 1))
+            );
+
+
+    public Result Withdraw(Money amount, TransactionReference reference, DateTime occurredOnUtc) =>
+        ValidationChain
+            .For((amount, reference))
+            .Ensure(t => t.amount.IsPositive, WalletErrors.WithdrawAmountMustBePositive)
+            .Bind(_ =>
+                DomainRuleChain
+                    .For(this)
+                    .Transition(new WalletMustBeActiveRule())
+                    .Transition(new CurrencyMustMatchRule(amount.CurrencyCode))
+                    .Business(new SufficientBalanceRule(amount))
+                    .EnsureValid()
+            )
+            .Tap(_ =>
+                RaiseEvent(new WalletWithdrawnDomainEvent(
+                    Id.Value,
+                    UserId,
+                    amount.Amount,
+                    amount.CurrencyCode.Value,
+                    reference.Value,
+                    occurredOnUtc,
+                    Version + 1))
+            );
     
-        public void Deposit(Money amount, TransactionReference reference, DateTime occurredOnUtc)
-    {
-        EnsureActive();
-        EnsureWalletCurrency(amount);
+    
+    public Result DebitForTransfer(Money amount, WalletId destinationWalletId, TransactionReference reference,
+        DateTime occurredOnUtc) =>
+        ValidationChain
+            .For(amount)
+            .Ensure(a => a.IsPositive, WalletErrors.TransferAmountMustBePositive)
+            .Bind(_ =>
+                DomainRuleChain
+                    .For(this)
+                    .Transition(new WalletMustBeActiveRule())
+                    .Transition(new CurrencyMustMatchRule(amount.CurrencyCode))
+                    .Business(new SufficientBalanceRule(amount))
+                    .EnsureValid()
+            )
+            .Tap(_ =>
+                RaiseEvent(new WalletTransferDebitedDomainEvent(
+                    Id.Value,
+                    destinationWalletId.Value,
+                    UserId,
+                    amount.Amount,
+                    amount.CurrencyCode.Value,
+                    reference.Value,
+                    occurredOnUtc,
+                    Version + 1))
+            );
+    
+    public Result CreditForTransfer(Money amount, WalletId sourceWalletId, TransactionReference reference, DateTime occurredOnUtc) =>
+        ValidationChain
+            .For(amount)
+            .Ensure(a => a.IsPositive, WalletErrors.TransferAmountMustBePositive)
+            .Bind(_ => 
+                DomainRuleChain
+                    .For(this)
+                    .Transition(new WalletMustBeActiveRule())
+                    .Transition(new CurrencyMustMatchRule(amount.CurrencyCode))
+                    .EnsureValid()
+            )
+            .Tap(_ => 
+                RaiseEvent(new WalletTransferCreditedDomainEvent(
+                    Id.Value,
+                    sourceWalletId.Value,
+                    UserId,
+                    amount.Amount,
+                    amount.CurrencyCode.Value,
+                    reference.Value,
+                    occurredOnUtc,
+                    Version + 1))
+            );
+    
+    
+    public Result PlaceHold(Money amount, TransactionReference reference, DateTime placedOnUtc, DateTime? expiresOnUtc = null) =>
+        ValidationChain
+            .For(amount)
+            .Ensure(a => a.IsPositive, WalletErrors.HoldAmountMustBePositive)
+            .Bind(_ => 
+                DomainRuleChain
+                    .For(this)
+                    .Transition(new WalletMustBeActiveRule())
+                    .Transition(new CurrencyMustMatchRule(amount.CurrencyCode))
+                    .Business(new SufficientBalanceRule(amount))
+                    .EnsureValid()
+            )
+            .Tap(_ => 
+                RaiseEvent(new WalletHoldPlacedDomainEvent(
+                    Id.Value, 
+                    Guid.NewGuid(), 
+                    UserId, 
+                    amount.Amount, 
+                    amount.CurrencyCode.Value,
+                    reference.Value, 
+                    placedOnUtc,
+                    expiresOnUtc,
+                    Version + 1))
+            );
+    
 
-        if (!amount.IsPositive)
-            throw new InvalidOperationException("Deposit amount must be positive.");
+    public Result ReleaseHold(Guid holdId, DateTime releasedOnUtc) =>
+        DomainRuleChain
+            .For(this)
+            .Transition(new WalletMustBeActiveRule())
+            .Business(new HoldMustExistAndBeActiveRule(holdId))
+            .EnsureValid()
+            .Tap(_ =>
+            {
+                var hold = _holds.First(x => x.Id == holdId);
+                RaiseEvent(new WalletHoldReleasedDomainEvent(
+                    Id.Value,
+                    hold.Id,
+                    UserId,
+                    hold.Amount.Amount,
+                    hold.Amount.CurrencyCode.Value,
+                    hold.Reference.Value,
+                    releasedOnUtc,
+                    Version + 1));
+            });
 
-        var balanceBefore = AvailableBalance;
+    public Result Close(DateTime closedOnUtc) =>
+        DomainRuleChain
+            .For(this)
+            .Transition(new WalletMustBeActiveRule())
+            .Business(new WalletBalanceMustBeZeroToCloseRule())
+            .EnsureValid()
+            .Apply(_ => RaiseEvent(new WalletClosedDomainEvent(Id.Value, closedOnUtc, Version + 1)));
 
-        AvailableBalance += amount;
+    public Result Suspend() =>
+        DomainRuleChain
+            .For(this)
+            .Transition(new WalletCannotBeClosedRule())
+            .EnsureValid()
+            .Apply(_ => RaiseEvent(new WalletSuspendedDomainEvent(Id.Value, Version + 1)));
 
-        AddTransaction(
-            WalletTransactionType.Deposit,
-            amount,
-            balanceBefore,
-            AvailableBalance,
-            reference,
-            occurredOnUtc);
+    public Result Activate() =>
+        DomainRuleChain
+            .For(this)
+            .Transition(new WalletCannotBeClosedRule())
+            .EnsureValid()
+            .Apply(_ => RaiseEvent(new WalletActivatedDomainEvent(Id.Value, Version + 1)));
+    
 
-        AddDomainEvent(new WalletDepositedDomainEvent(Id, UserId, amount.Amount, amount.Currency.Code, reference.Value, occurredOnUtc));
-    }
-
-    public void Withdraw(Money amount, TransactionReference reference, DateTime occurredOnUtc)
-    {
-        EnsureActive();
-        EnsureWalletCurrency(amount);
-
-        if (!amount.IsPositive)
-            throw new InvalidOperationException("Withdrawal amount must be positive.");
-
-        if (!AvailableBalance.IsGreaterThanOrEqual(amount))
-            throw new InvalidOperationException("Insufficient available balance.");
-
-        var balanceBefore = AvailableBalance;
-
-        AvailableBalance -= amount;
-
-        AddTransaction(
-            WalletTransactionType.Withdrawal,
-            amount,
-            balanceBefore,
-            AvailableBalance,
-            reference,
-            occurredOnUtc);
-
-        AddDomainEvent(new WalletWithdrawnDomainEvent(Id, UserId, amount.Amount, amount.Currency.Code, reference.Value, occurredOnUtc));
-    }
-
-    public void TransferTo(WalletAggregate destinationWallet, Money amount, TransactionReference reference, DateTime occurredOnUtc)
-    {
-        if (destinationWallet is null)
-            throw new ArgumentNullException(nameof(destinationWallet));
-
-        EnsureActive();
-        destinationWallet.EnsureActive();
-
-        EnsureWalletCurrency(amount);
-        destinationWallet.EnsureWalletCurrency(amount);
-
-        if (Id == destinationWallet.Id)
-            throw new InvalidOperationException("Cannot transfer to the same wallet.");
-
-        if (!AvailableBalance.IsGreaterThanOrEqual(amount))
-            throw new InvalidOperationException("Insufficient available balance.");
-
-        var sourceBalanceBefore = AvailableBalance;
-        var destinationBalanceBefore = destinationWallet.AvailableBalance;
-
-        AvailableBalance -= amount;
-        destinationWallet.AvailableBalance += amount;
-
-        AddTransaction(
-            WalletTransactionType.TransferOut,
-            amount,
-            sourceBalanceBefore,
-            AvailableBalance,
-            reference,
-            occurredOnUtc);
-
-        destinationWallet.AddTransaction(
-            WalletTransactionType.TransferIn,
-            amount,
-            destinationBalanceBefore,
-            destinationWallet.AvailableBalance,
-            reference,
-            occurredOnUtc);
-
-        AddDomainEvent(new WalletTransferCompletedDomainEvent(
-            Id,
-            destinationWallet.Id,
-            UserId,
-            destinationWallet.UserId,
-            amount.Amount,
-            amount.CurrencyCode.Value,
-            reference.Value,
-            occurredOnUtc));
-    }
-
-    public WalletHoldEntity PlaceHold(Money amount, TransactionReference reference, DateTime placedOnUtc, DateTime? expiresOnUtc = null)
-    {
-        EnsureActive();
-        EnsureWalletCurrency(amount);
-
-        if (!amount.IsPositive)
-            throw new InvalidOperationException("Hold amount must be positive.");
-
-        if (!AvailableBalance.IsGreaterThanOrEqual(amount))
-            throw new InvalidOperationException("Insufficient available balance.");
-
-        var balanceBefore = AvailableBalance;
-
-        AvailableBalance -= amount;
-        HeldBalance += amount;
-
-        var hold = WalletHoldEntity.Place(Id, amount, reference, placedOnUtc, expiresOnUtc);
-        _holds.Add(hold);
-
-        AddTransaction(
-            WalletTransactionType.Hold,
-            amount,
-            balanceBefore,
-            AvailableBalance,
-            reference,
-            placedOnUtc);
-
-        AddDomainEvent(new WalletHoldPlacedDomainEvent(Id, hold.Id, UserId, amount.Amount, amount.Currency.Code, reference.Value, placedOnUtc));
-
-        return hold;
-    }
-
-    public void ReleaseHold(Guid holdId, DateTime releasedOnUtc)
-    {
-        EnsureActive();
-
-        var hold = _holds.SingleOrDefault(x => x.Id == holdId);
-
-        if (hold is null)
-            throw new InvalidOperationException("Hold was not found.");
-
-        if (hold.Status != WalletHoldStatus.Active)
-            throw new InvalidOperationException("Only active holds can be released.");
-
-        var balanceBefore = AvailableBalance;
-
-        hold.Release(releasedOnUtc);
-
-        HeldBalance -= hold.Amount;
-        AvailableBalance += hold.Amount;
-
-        AddTransaction(
-            WalletTransactionType.HoldRelease,
-            hold.Amount,
-            balanceBefore,
-            AvailableBalance,
-            hold.Reference,
-            releasedOnUtc);
-
-        AddDomainEvent(new WalletHoldReleasedDomainEvent(Id, hold.Id, UserId, hold.Amount.Amount, hold.Amount.CurrencyCode.Code, hold.Reference.Value, releasedOnUtc));
-    }
-
-    public void Close(DateTime closedOnUtc)
-    {
-        EnsureActive();
-
-        if (!AvailableBalance.IsZero || !HeldBalance.IsZero)
-            throw new InvalidOperationException("Wallet balance must be zero before closing.");
-
-        Status = WalletStatus.Closed;
-        ClosedOnUtc = closedOnUtc;
-    }
-
-    public void Suspend()
-    {
-        EnsureNotClosed();
-
-        Status = WalletStatus.Suspended;
-    }
-
-    public void Activate()
-    {
-        EnsureNotClosed();
-
-        Status = WalletStatus.Active;
-    }
-
-    private void AddTransaction(
-        WalletTransactionType type,
-        Money amount,
-        Money balanceBefore,
-        Money balanceAfter,
-        TransactionReference reference,
-        DateTime occurredOnUtc)
-    {
-        var transaction = WalletTransactionEntity.Completed(
-            Id,
-            type,
-            amount,
-            balanceBefore,
-            balanceAfter,
-            reference,
-            occurredOnUtc);
-
-        _transactions.Add(transaction);
-    }
 
     private void EnsureActive()
     {
@@ -251,25 +226,139 @@ internal class WalletAggregate : AggregateRoot<Guid>
             throw new InvalidOperationException("Wallet is not active.");
     }
 
-    private void EnsureNotClosed()
-    {
-        if (Status == WalletStatus.Closed)
-            throw new InvalidOperationException("Wallet is closed.");
-    }
-
-    private void EnsureWalletCurrency(Money money)
-    {
-        if (Currency != money.CurrencyCode)
-            throw new InvalidOperationException("Money currency does not match wallet currency.");
-    }
-
-    public override Result EnsureInvariants()
-    {
-        throw new NotImplementedException();
-    }
 
     protected override void Apply(IDomainEvent @event)
     {
-        throw new NotImplementedException();
+        switch (@event)
+        {
+            case WalletCreatedDomainEvent e:
+                Id = new WalletId(e.WalletId);
+                UserId = e.UserId;
+                Currency = CurrencyCode.Create(e.CurrencyCode).Value;
+                AvailableBalance = Money.Zero(Currency);
+                HeldBalance = Money.Zero(Currency);
+                Status = WalletStatus.Active;
+                CreatedOnUtc = e.CreatedOnUtc;
+                break;
+
+            case WalletDepositedDomainEvent e:
+                var depositAmount = Money.Create(e.Amount, Currency).Value;
+                var balanceBeforeDeposit = AvailableBalance;
+                AvailableBalance += depositAmount;
+
+                _transactions.Add(WalletTransactionEntity.Completed(
+                    Id,
+                    WalletTransactionType.Deposit,
+                    depositAmount,
+                    balanceBeforeDeposit,
+                    AvailableBalance,
+                    new TransactionReference(e.Reference),
+                    e.OccurredOnUtc));
+                break;
+
+            case WalletWithdrawnDomainEvent e:
+                var withdrawAmount = Money.Create(e.Amount, Currency).Value;
+                var balanceBeforeWithdraw = AvailableBalance;
+                AvailableBalance -= withdrawAmount;
+
+                _transactions.Add(WalletTransactionEntity.Completed(
+                    Id,
+                    WalletTransactionType.Withdrawal,
+                    withdrawAmount,
+                    balanceBeforeWithdraw,
+                    AvailableBalance,
+                    new TransactionReference(e.Reference),
+                    e.OccurredOnUtc));
+                break;
+
+            case WalletTransferDebitedDomainEvent e:
+                var debitAmount = Money.Create(e.Amount, Currency).Value;
+                var balanceBeforeDebit = AvailableBalance;
+                AvailableBalance -= debitAmount;
+
+                _transactions.Add(WalletTransactionEntity.Completed(
+                    Id,
+                    WalletTransactionType.TransferOut,
+                    debitAmount,
+                    balanceBeforeDebit,
+                    AvailableBalance,
+                    new TransactionReference(e.Reference),
+                    e.OccurredOnUtc));
+                break;
+
+            case WalletTransferCreditedDomainEvent e:
+                var creditAmount = Money.Create(e.Amount, Currency).Value;
+                var balanceBeforeCredit = AvailableBalance;
+                AvailableBalance += creditAmount;
+
+                _transactions.Add(WalletTransactionEntity.Completed(
+                    Id,
+                    WalletTransactionType.TransferIn,
+                    creditAmount,
+                    balanceBeforeCredit,
+                    AvailableBalance,
+                    new TransactionReference(e.Reference),
+                    e.OccurredOnUtc));
+                break;
+
+            case WalletHoldPlacedDomainEvent e:
+                var holdAmount = Money.Create(e.Amount, Currency).Value;
+                var balanceBeforeHold = AvailableBalance;
+
+                AvailableBalance -= holdAmount;
+                HeldBalance += holdAmount;
+
+                var hold = WalletHoldEntity.Place(
+                    Id,
+                    holdAmount,
+                    new TransactionReference(e.Reference),
+                    e.PlacedOnUtc,
+                    e.ExpiresOnUtc);
+                _holds.Add(hold);
+
+                _transactions.Add(WalletTransactionEntity.Completed(
+                    Id,
+                    WalletTransactionType.Hold,
+                    holdAmount,
+                    balanceBeforeHold,
+                    AvailableBalance,
+                    new TransactionReference(e.Reference),
+                    e.PlacedOnUtc));
+                break;
+
+            case WalletHoldReleasedDomainEvent e:
+                var targetHold = _holds.First(h => h.Id == e.HoldId);
+                var balanceBeforeRelease = AvailableBalance;
+
+                targetHold.Release(e.ReleasedOnUtc);
+                HeldBalance -= targetHold.Amount;
+                AvailableBalance += targetHold.Amount;
+
+                _transactions.Add(WalletTransactionEntity.Completed(
+                    Id,
+                    WalletTransactionType.HoldRelease,
+                    targetHold.Amount,
+                    balanceBeforeRelease,
+                    AvailableBalance,
+                    targetHold.Reference,
+                    e.ReleasedOnUtc));
+                break;
+
+            case WalletClosedDomainEvent e:
+                Status = WalletStatus.Closed;
+                ClosedOnUtc = e.ClosedOnUtc;
+                break;
+
+            case WalletSuspendedDomainEvent:
+                Status = WalletStatus.Suspended;
+                break;
+
+            case WalletActivatedDomainEvent:
+                Status = WalletStatus.Active;
+                break;
+
+            default:
+                throw new NotImplementedException($"Apply case for event {@event.GetType().Name} not implemented");
+        }
     }
 }
