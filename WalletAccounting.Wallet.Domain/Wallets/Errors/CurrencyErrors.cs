@@ -15,5 +15,10 @@ internal static partial class WalletErrors
             "Wallet.Currency.ExactLength",
             $"Currency code must have {exactLength} characters"
         );
+        
+        public static Error CurrencyIsNotMach= Error.Validation(
+            "Wallet.Currency.IsNotMatch",
+            "Currency is not match"
+        );
     }
 }

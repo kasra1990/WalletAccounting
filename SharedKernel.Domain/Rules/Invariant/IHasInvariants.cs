@@ -1,6 +1,6 @@
 using SharedKernel.Domain.Results;
 
-namespace SharedKernel.Domain.Rules;
+namespace SharedKernel.Domain.Rules.Invariant;
 
 public interface IHasInvariants
 {

@@ -23,9 +23,14 @@ internal static partial class WalletErrors
             "Wallet.Money.CurrencyMismatch",
             "Money currency mismatch."
         );
-        public static readonly Error InvalidValue = Error.Validation(
-            "Wallet.Money.InvalidValue",
-            "Money value or currency is empty."
+        public static readonly Error InsufficientBalance = Error.Validation(
+            "Wallet.Money.InsufficientBalance",
+            "Insufficient Balance."
+        );
+        
+        public static readonly Error BalanceIsNotZero = Error.Validation(
+            "Wallet.Money.BalanceIsNotZero",
+            "Wallet balance is not zero."
         );
     }
 }

@@ -6,7 +6,9 @@ using SharedKernel.Domain.Rules.Invariant;
 using WalletAccounting.Wallet.Domain.Wallets.Enums;
 using WalletAccounting.Wallet.Domain.Wallets.Errors;
 using WalletAccounting.Wallet.Domain.Wallets.Events;
+using WalletAccounting.Wallet.Domain.Wallets.Rules.Business;
 using WalletAccounting.Wallet.Domain.Wallets.Rules.Invariants;
+using WalletAccounting.Wallet.Domain.Wallets.Rules.Transitions;
 using WalletAccounting.Wallet.Domain.Wallets.ValueObjects;
 
 namespace WalletAccounting.Wallet.Domain.Wallets.Entities;
@@ -80,7 +82,7 @@ internal class WalletAggregate : AuditableAggregateRoot<WalletId>
     public Result Withdraw(Money amount, TransactionReference reference, DateTime occurredOnUtc) =>
         ValidationChain
             .For((amount, reference))
-            .Ensure(t => t.amount.IsPositive, WalletErrors.WithdrawAmountMustBePositive)
+            .Ensure(t => t.amount.IsPositive, WalletErrors.Wallet.WithdrawAmountMustBePositive)
             .Bind(_ =>
                 DomainRuleChain
                     .For(this)
@@ -105,7 +107,7 @@ internal class WalletAggregate : AuditableAggregateRoot<WalletId>
         DateTime occurredOnUtc) =>
         ValidationChain
             .For(amount)
-            .Ensure(a => a.IsPositive, WalletErrors.TransferAmountMustBePositive)
+            .Ensure(a => a.IsPositive, WalletErrors.Wallet.TransferAmountMustBePositive)
             .Bind(_ =>
                 DomainRuleChain
                     .For(this)
@@ -129,7 +131,7 @@ internal class WalletAggregate : AuditableAggregateRoot<WalletId>
     public Result CreditForTransfer(Money amount, WalletId sourceWalletId, TransactionReference reference, DateTime occurredOnUtc) =>
         ValidationChain
             .For(amount)
-            .Ensure(a => a.IsPositive, WalletErrors.TransferAmountMustBePositive)
+            .Ensure(a => a.IsPositive, WalletErrors.Wallet.TransferAmountMustBePositive)
             .Bind(_ => 
                 DomainRuleChain
                     .For(this)
@@ -153,7 +155,7 @@ internal class WalletAggregate : AuditableAggregateRoot<WalletId>
     public Result PlaceHold(Money amount, TransactionReference reference, DateTime placedOnUtc, DateTime? expiresOnUtc = null) =>
         ValidationChain
             .For(amount)
-            .Ensure(a => a.IsPositive, WalletErrors.HoldAmountMustBePositive)
+            .Ensure(a => a.IsPositive, WalletErrors.Wallet.HoldAmountMustBePositive)
             .Bind(_ => 
                 DomainRuleChain
                     .For(this)
@@ -232,9 +234,9 @@ internal class WalletAggregate : AuditableAggregateRoot<WalletId>
         switch (@event)
         {
             case WalletCreatedDomainEvent e:
-                Id = new WalletId(e.WalletId);
+                Id =  WalletId.Create(e.WalletId).Value;
                 UserId = e.UserId;
-                Currency = CurrencyCode.Create(e.CurrencyCode).Value;
+                Currency = CurrencyCode.FromCode(e.Currency).Value;
                 AvailableBalance = Money.Zero(Currency);
                 HeldBalance = Money.Zero(Currency);
                 Status = WalletStatus.Active;
@@ -242,17 +244,18 @@ internal class WalletAggregate : AuditableAggregateRoot<WalletId>
                 break;
 
             case WalletDepositedDomainEvent e:
+              
                 var depositAmount = Money.Create(e.Amount, Currency).Value;
                 var balanceBeforeDeposit = AvailableBalance;
                 AvailableBalance += depositAmount;
 
                 _transactions.Add(WalletTransactionEntity.Completed(
-                    Id,
+                    e.WalletId,
                     WalletTransactionType.Deposit,
                     depositAmount,
                     balanceBeforeDeposit,
                     AvailableBalance,
-                    new TransactionReference(e.Reference),
+                    TransactionReference.Create(e.Reference).Value,
                     e.OccurredOnUtc));
                 break;
 
@@ -262,12 +265,12 @@ internal class WalletAggregate : AuditableAggregateRoot<WalletId>
                 AvailableBalance -= withdrawAmount;
 
                 _transactions.Add(WalletTransactionEntity.Completed(
-                    Id,
+                    e.WalletId,
                     WalletTransactionType.Withdrawal,
                     withdrawAmount,
                     balanceBeforeWithdraw,
                     AvailableBalance,
-                    new TransactionReference(e.Reference),
+                    TransactionReference.Create(e.Reference).Value,
                     e.OccurredOnUtc));
                 break;
 
@@ -277,12 +280,12 @@ internal class WalletAggregate : AuditableAggregateRoot<WalletId>
                 AvailableBalance -= debitAmount;
 
                 _transactions.Add(WalletTransactionEntity.Completed(
-                    Id,
+                    e.WalletId,
                     WalletTransactionType.TransferOut,
                     debitAmount,
                     balanceBeforeDebit,
                     AvailableBalance,
-                    new TransactionReference(e.Reference),
+                     TransactionReference.Create(e.Reference).Value,
                     e.OccurredOnUtc));
                 break;
 
@@ -292,12 +295,12 @@ internal class WalletAggregate : AuditableAggregateRoot<WalletId>
                 AvailableBalance += creditAmount;
 
                 _transactions.Add(WalletTransactionEntity.Completed(
-                    Id,
+                    e.WalletId,
                     WalletTransactionType.TransferIn,
                     creditAmount,
                     balanceBeforeCredit,
                     AvailableBalance,
-                    new TransactionReference(e.Reference),
+                    TransactionReference.Create(e.Reference).Value,
                     e.OccurredOnUtc));
                 break;
 
@@ -309,20 +312,20 @@ internal class WalletAggregate : AuditableAggregateRoot<WalletId>
                 HeldBalance += holdAmount;
 
                 var hold = WalletHoldEntity.Place(
-                    Id,
+                    e.WalletId,
                     holdAmount,
-                    new TransactionReference(e.Reference),
+                    TransactionReference.Create(e.Reference).Value,
                     e.PlacedOnUtc,
                     e.ExpiresOnUtc);
                 _holds.Add(hold);
 
                 _transactions.Add(WalletTransactionEntity.Completed(
-                    Id,
+                    e.WalletId,
                     WalletTransactionType.Hold,
                     holdAmount,
                     balanceBeforeHold,
                     AvailableBalance,
-                    new TransactionReference(e.Reference),
+                    TransactionReference.Create(e.Reference).Value,
                     e.PlacedOnUtc));
                 break;
 
@@ -335,7 +338,7 @@ internal class WalletAggregate : AuditableAggregateRoot<WalletId>
                 AvailableBalance += targetHold.Amount;
 
                 _transactions.Add(WalletTransactionEntity.Completed(
-                    Id,
+                    e.WalletId,
                     WalletTransactionType.HoldRelease,
                     targetHold.Amount,
                     balanceBeforeRelease,

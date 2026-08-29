@@ -1,6 +1,7 @@
 ﻿using SharedKernel.Domain.Abstractions;
 using SharedKernel.Domain.Results;
 using SharedKernel.Domain.Rules;
+using SharedKernel.Domain.Rules.Invariant;
 
 namespace SharedKernel.Domain.Primitives;
 

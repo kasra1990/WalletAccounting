@@ -12,7 +12,7 @@ public abstract class AggregateRoot<TId> : EntityBase<TId>, IAggregateRoot
 
     public void ClearDomainEvents() => _domainEvents.Clear();
 
-    private int Version { get; set; }
+    protected int Version { get; set; }
 
     protected abstract void Apply(IDomainEvent @event);
 

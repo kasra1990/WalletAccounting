@@ -13,15 +13,17 @@ namespace WalletAccounting.Wallet.Application.Wallets.CommandsHandler;
 
 internal sealed class CreateWalletCommandHandler(
     IWalletRepository repository,
+    IUnitOfWork unitOfWork,
     IIdGenerator<Guid> idGenerator)
     : ICommandHandler<CreateWalletCommand, CreateWalletResult>
 {
     public async Task<Result<CreateWalletResult>> Handle(CreateWalletCommand request,
         CancellationToken cancellationToken)
     {
-        var walletId = WalletId.Create(idGenerator.NewId()).Value;
-        var currency = CurrencyCode.FromCode(request.CurrencyCode);
+        var walletId = WalletId.Create(idGenerator.NewId());
+        if (walletId.IsFailure) return Result<CreateWalletResult>.Failure(walletId.Error);
 
+        var currency = CurrencyCode.FromCode(request.CurrencyCode);
         if (currency.IsFailure) return Result<CreateWalletResult>.Failure(currency.Error);
 
         var alreadyExist = await repository.ExistsByUserAndCurrencyIdAsync(
@@ -33,13 +35,13 @@ internal sealed class CreateWalletCommandHandler(
         if (alreadyExist) return Result<CreateWalletResult>.Failure(WalletErrors.Wallet.Exist);
 
         var wallet = WalletAggregate.Create(
-            walletId,
+            walletId.Value,
             request.UserId,
             currency.Value.Value,
             DateTime.UtcNow);
-        
+
         await repository.AddAsync(wallet, cancellationToken);
-        
-        return Result<CreateWalletResult>.Success(new CreateWalletResult(walletId.Value));
+        await unitOfWork.CommitAsync(cancellationToken);
+        return Result<CreateWalletResult>.Success(new CreateWalletResult(walletId.Value.Value));
     }
 }
