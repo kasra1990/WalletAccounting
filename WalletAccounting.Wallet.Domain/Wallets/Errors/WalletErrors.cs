@@ -55,6 +55,16 @@ internal static partial class WalletErrors
             "Wallet Not Found"
         );
         
+        public static readonly Error SourceWalletNotFound= Error.Validation(
+            "Wallet.SourceWalletNotFound",
+            "Source Wallet Not Found"
+        );
+        
+        public static readonly Error DestinationWalletNotFound= Error.Validation(
+            "Wallet.DestinationWalletNotFound",
+            "Destination Wallet Not Found"
+        );
+        
     }
 }
 
