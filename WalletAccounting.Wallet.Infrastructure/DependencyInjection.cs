@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using SharedKernel.Application.Abstractions.Identity;
+using WalletAccounting.Wallet.Application.Contract.Wallets;
 using WalletAccounting.Wallet.Domain.Wallets;
 using WalletAccounting.Wallet.Infrastructure.Wallets;
 using WalletAccounting.Wallet.Infrastructure.Wallets.Repositories;
@@ -39,7 +40,8 @@ public static class WalletInfrastructureExtensions
             
             services
                 .AddSingleton<IIdGenerator<Guid>, GuidGenerator>()
-                .AddScoped<IWalletCommandRepository, WalletCommandRepository>();
+                .AddScoped<IWalletCommandRepository, WalletCommandRepository>()
+                .AddScoped<IWalletQueryRepository, WalletQueryRepository>();
 
             return services;
         }

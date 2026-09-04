@@ -27,7 +27,6 @@ internal sealed class DepositMoneyCommandHandler(
 
         wallet.Deposit(money.Value, reference.Value, DateTime.UtcNow);
 
-        walletCommandRepository.Update(wallet);
         await unitOfWork.CommitAsync(cancellationToken);
 
         return Result.Success();

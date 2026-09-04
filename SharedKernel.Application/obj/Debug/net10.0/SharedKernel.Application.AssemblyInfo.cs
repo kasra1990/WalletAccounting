@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SharedKernel.Application")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ca56cf7d8771eec9710fb549464f28e3959e4dfb")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+57564485c70b1cc2f381049976a2d8e5da4eb22d")]
 [assembly: System.Reflection.AssemblyProductAttribute("SharedKernel.Application")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SharedKernel.Application")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
