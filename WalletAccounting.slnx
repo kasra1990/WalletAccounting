@@ -18,7 +18,7 @@
     <Project Path="WalletAccounting.Wallet.Application/WalletAccounting.Wallet.Application.csproj" />
     <Project Path="WalletAccounting.Wallet.Domain/WalletAccounting.Wallet.Domain.csproj" />
     <Project Path="WalletAccounting.Wallet.Infrastructure/WalletAccounting.Wallet.Infrastructure.csproj" />
-    <Project Path="WalletAccounting.Wallet.Presnetation/WalletAccounting.Wallet.Presnetation.csproj" />
+    <Project Path="WalletAccounting.Wallet.Presentation/WalletAccounting.Wallet.Presentation.csproj" />
   </Folder>
   <Folder Name="/Tests/" />
 </Solution>

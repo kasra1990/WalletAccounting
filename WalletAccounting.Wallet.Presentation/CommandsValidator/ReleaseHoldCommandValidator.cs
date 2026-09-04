@@ -1,7 +1,7 @@
 ﻿using FluentValidation;
 using WalletAccounting.Wallet.Application.Contract.Wallets.Commands;
 
-namespace WalletAccounting.Wallet.Application.Contract.Wallets.CommandsValidator;
+namespace WalletAccounting.Wallet.Presentation.CommandsValidator;
 
 public class ReleaseHoldCommandValidator:AbstractValidator<ReleaseHoldCommand>
 {

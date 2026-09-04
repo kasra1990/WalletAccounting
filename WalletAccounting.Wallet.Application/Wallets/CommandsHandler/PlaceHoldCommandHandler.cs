@@ -8,12 +8,12 @@ using WalletAccounting.Wallet.Domain.Wallets.ValueObjects;
 
 namespace WalletAccounting.Wallet.Application.Wallets.CommandsHandler;
 
-internal sealed class PlaceHoldCommandCommandHandler(
+internal sealed class PlaceHoldCommandHandler(
     IWalletRepository walletRepository,
     IUnitOfWork unitOfWork
-) : ICommandHandler<PlaceHoldCommandCommand>
+) : ICommandHandler<PlaceHoldCommand>
 {
-    public async Task<Result> Handle(PlaceHoldCommandCommand request, CancellationToken cancellationToken)
+    public async Task<Result> Handle(PlaceHoldCommand request, CancellationToken cancellationToken)
     {
         var wallet = await walletRepository.GetByIdAsync(request.WalletId, cancellationToken);
         if (wallet is null) return Result.Failure(WalletErrors.Wallet.NotFound);

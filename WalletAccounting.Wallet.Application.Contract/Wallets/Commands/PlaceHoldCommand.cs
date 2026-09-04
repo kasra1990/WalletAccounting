@@ -2,7 +2,7 @@
 
 namespace WalletAccounting.Wallet.Application.Contract.Wallets.Commands;
 
-public record PlaceHoldCommandCommand(
+public record PlaceHoldCommand(
     Guid WalletId,
     decimal Amount,
     string CurrencyCode,
