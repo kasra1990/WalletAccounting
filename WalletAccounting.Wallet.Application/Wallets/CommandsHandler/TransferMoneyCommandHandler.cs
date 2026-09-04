@@ -9,16 +9,16 @@ using WalletAccounting.Wallet.Domain.Wallets.ValueObjects;
 namespace WalletAccounting.Wallet.Application.Wallets.CommandsHandler;
 
 internal sealed class TransferMoneyCommandHandler(
-    IWalletRepository walletRepository,
+    IWalletCommandRepository walletCommandRepository,
     IUnitOfWork unitOfWork
 ) : ICommandHandler<TransferMoneyCommand>
 {
     public async Task<Result> Handle(TransferMoneyCommand request, CancellationToken cancellationToken)
     {
-        var sourceWallet = await walletRepository.GetByIdAsync(request.SourceWalletId, cancellationToken);
+        var sourceWallet = await walletCommandRepository.GetByIdAsync(request.SourceWalletId, cancellationToken);
         if (sourceWallet is null) return Result.Failure(WalletErrors.Wallet.SourceWalletNotFound);
 
-        var destWallet = await walletRepository.GetByIdAsync(request.DestinationWalletId, cancellationToken);
+        var destWallet = await walletCommandRepository.GetByIdAsync(request.DestinationWalletId, cancellationToken);
         if (destWallet is null) return Result.Failure(WalletErrors.Wallet.DestinationWalletNotFound);
 
         var money = Money.Create(request.Amount, CurrencyCode.FromCode(request.CurrencyCode).Value);
@@ -37,8 +37,8 @@ internal sealed class TransferMoneyCommandHandler(
         if (creditForTransfer.IsFailure) return Result.Failure(creditForTransfer.Error);
 
 
-        walletRepository.Update(sourceWallet);
-        walletRepository.Update(destWallet);
+        walletCommandRepository.Update(sourceWallet);
+        walletCommandRepository.Update(destWallet);
 
         await unitOfWork.CommitAsync(cancellationToken);
         return Result.Success();

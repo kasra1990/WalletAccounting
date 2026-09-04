@@ -8,11 +8,11 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <Folder Include="Wallets\Queries\" />
+      <ProjectReference Include="..\SharedKernel.Application\SharedKernel.Application.csproj" />
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\SharedKernel.Application\SharedKernel.Application.csproj" />
+      <Folder Include="Wallets\Queries\" />
     </ItemGroup>
 
 </Project>

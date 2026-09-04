@@ -9,12 +9,12 @@ using WalletAccounting.Wallet.Domain.Wallets.ValueObjects;
 namespace WalletAccounting.Wallet.Application.Wallets.CommandsHandler;
 
 internal sealed class WithdrawMoneyCommandHandler(
-    IWalletRepository walletRepository,
+    IWalletCommandRepository walletCommandRepository,
     IUnitOfWork unitOfWork) : ICommandHandler<WithdrawMoneyCommand>
 {
     public async Task<Result> Handle(WithdrawMoneyCommand request, CancellationToken cancellationToken)
     {
-        var wallet = await walletRepository.GetByIdAsync(request.WalletId, cancellationToken);
+        var wallet = await walletCommandRepository.GetByIdAsync(request.WalletId, cancellationToken);
         if (wallet is null) return Result.Failure(WalletErrors.Wallet.NotFound);
 
         var money = Money.Create(request.Amount, CurrencyCode.FromCode(request.CurrencyCode).Value);

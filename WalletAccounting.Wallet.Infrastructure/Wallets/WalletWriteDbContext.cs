@@ -3,7 +3,7 @@ using WalletAccounting.Wallet.Domain.Wallets.Entities;
 
 namespace WalletAccounting.Wallet.Infrastructure.Wallets;
 
-internal sealed class WalletDbContext(DbContextOptions<WalletDbContext> options) : DbContext(options)
+internal sealed class WalletWriteDbContext(DbContextOptions<WalletWriteDbContext> options) : DbContext(options)
 {
     public DbSet<WalletAggregate> Wallets => Set<WalletAggregate>();
     public DbSet<WalletTransactionEntity> WalletTransactions => Set<WalletTransactionEntity>();

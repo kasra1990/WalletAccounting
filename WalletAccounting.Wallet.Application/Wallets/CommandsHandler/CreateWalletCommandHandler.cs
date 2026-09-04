@@ -12,7 +12,7 @@ using WalletAccounting.Wallet.Domain.Wallets.ValueObjects;
 namespace WalletAccounting.Wallet.Application.Wallets.CommandsHandler;
 
 internal sealed class CreateWalletCommandHandler(
-    IWalletRepository repository,
+    IWalletCommandRepository commandRepository,
     IUnitOfWork unitOfWork,
     IIdGenerator<Guid> idGenerator)
     : ICommandHandler<CreateWalletCommand, CreateWalletResult>
@@ -26,7 +26,7 @@ internal sealed class CreateWalletCommandHandler(
         var currency = CurrencyCode.FromCode(request.CurrencyCode);
         if (currency.IsFailure) return Result<CreateWalletResult>.Failure(currency.Error);
 
-        var alreadyExist = await repository.ExistsByUserAndCurrencyIdAsync(
+        var alreadyExist = await commandRepository.ExistsAsync(
             request.UserId,
             currency.Value.Value,
             cancellationToken
@@ -40,7 +40,7 @@ internal sealed class CreateWalletCommandHandler(
             currency.Value.Value,
             DateTime.UtcNow);
 
-        await repository.AddAsync(wallet, cancellationToken);
+        await commandRepository.AddAsync(wallet, cancellationToken);
         await unitOfWork.CommitAsync(cancellationToken);
         return Result<CreateWalletResult>.Success(new CreateWalletResult(walletId.Value.Value));
     }

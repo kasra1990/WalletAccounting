@@ -7,7 +7,7 @@ namespace SharedKernel.Application.Abstractions.Query;
  * When data is retrieved from the database in pages,
  * it holds both the items of the current page and the total number of records.
  */
-public class PagedList<TReadModel>
+public sealed class PagedList<TReadModel>
 {
     private readonly List<TReadModel> _items = [];
     public IReadOnlyList<TReadModel> Items => _items.ToImmutableList();

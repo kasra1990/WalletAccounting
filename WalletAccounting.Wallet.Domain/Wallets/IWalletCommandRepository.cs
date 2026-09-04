@@ -2,12 +2,11 @@
 
 namespace WalletAccounting.Wallet.Domain.Wallets;
 
-internal interface IWalletRepository
+internal interface IWalletCommandRepository
 {
     Task AddAsync(WalletAggregate wallet, CancellationToken cancellationToken = default);
     Task<WalletAggregate?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default);
-    Task<WalletAggregate?> GetByUserIdAndCurrencyAsync(Guid userId, string currencyCode, CancellationToken cancellationToken = default);
-    Task<bool> ExistsByUserAndCurrencyIdAsync(Guid userId, string currencyCode, CancellationToken cancellationToken);
+    Task<bool> ExistsAsync(Guid userId, string currencyCode, CancellationToken cancellationToken);
     void Update(WalletAggregate wallet);
 
 }

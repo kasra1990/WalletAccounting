@@ -2,7 +2,7 @@
 
 namespace WalletAccounting.Wallet.Infrastructure.Wallets.Repositories;
 
-internal sealed class UnitOfWork(WalletDbContext context) : IUnitOfWork
+internal sealed class UnitOfWork(WalletWriteDbContext context) : IUnitOfWork
 {
     public async Task CommitAsync(CancellationToken cancellationToken = default)
     {

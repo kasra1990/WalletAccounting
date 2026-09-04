@@ -9,13 +9,13 @@ using WalletAccounting.Wallet.Domain.Wallets.ValueObjects;
 namespace WalletAccounting.Wallet.Application.Wallets.CommandsHandler;
 
 internal sealed class DepositMoneyCommandHandler(
-    IWalletRepository walletRepository,
+    IWalletCommandRepository walletCommandRepository,
     IUnitOfWork unitOfWork
 ) : ICommandHandler<DepositMoneyCommand>
 {
     public async Task<Result> Handle(DepositMoneyCommand request, CancellationToken cancellationToken)
     {
-        var wallet = await walletRepository.GetByIdAsync(request.WalletId, cancellationToken);
+        var wallet = await walletCommandRepository.GetByIdAsync(request.WalletId, cancellationToken);
         if (wallet is null)
             return Result.Failure(WalletErrors.Wallet.NotFound);
 
@@ -27,7 +27,7 @@ internal sealed class DepositMoneyCommandHandler(
 
         wallet.Deposit(money.Value, reference.Value, DateTime.UtcNow);
 
-        walletRepository.Update(wallet);
+        walletCommandRepository.Update(wallet);
         await unitOfWork.CommitAsync(cancellationToken);
 
         return Result.Success();
