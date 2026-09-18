@@ -1,6 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using WalletAccounting.Wallet.Domain.Wallets;
 using WalletAccounting.Wallet.Domain.Wallets.Entities;
+using WalletAccounting.Wallet.Domain.Wallets.Errors;
+using WalletAccounting.Wallet.Domain.Wallets.ValueObjects;
 
 namespace WalletAccounting.Wallet.Infrastructure.Wallets.Repositories;
 
@@ -25,12 +27,12 @@ internal sealed class WalletCommandRepository(WalletWriteDbContext writeDbContex
     {
         var normalizedCurrency =
             currencyCode.Trim().ToUpperInvariant();
-
+        var currency = CurrencyCode.FromCode(normalizedCurrency).Value;
         return await writeDbContext.Wallets
             .AnyAsync(
                 x =>
                     x.UserId == userId &&
-                    x.AvailableBalance.CurrencyCode.Value == normalizedCurrency,
+                    x.AvailableBalance.CurrencyCode == currency,
                 cancellationToken);
     }
 
