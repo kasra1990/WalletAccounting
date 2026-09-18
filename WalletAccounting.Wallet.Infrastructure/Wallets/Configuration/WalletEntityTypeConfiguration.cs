@@ -20,7 +20,9 @@ internal class WalletEntityTypeConfiguration:IEntityTypeConfiguration<WalletAggr
             .IsRequired();
         
         // Optimistic Concurrency
-        builder.Property(p=>p.RowVersion).IsRowVersion();
+        builder.Property(p=>p.RowVersion)
+            .IsRowVersion()
+            .IsConcurrencyToken();
 
         builder.OwnsOne(p => p.AvailableBalance, money =>
         {

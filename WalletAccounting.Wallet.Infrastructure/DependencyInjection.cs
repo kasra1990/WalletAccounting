@@ -1,4 +1,6 @@
-﻿using Framework.Infrastructure.Services;
+﻿using Framework.Infrastructure.Abstraction;
+using Framework.Infrastructure.Mediator;
+using Framework.Infrastructure.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -14,16 +16,17 @@ public static class WalletInfrastructureExtensions
 {
     extension(IServiceCollection services)
     {
-        public IServiceCollection AddServices(IConfiguration configuration)
+        public IServiceCollection AddWalletInfrastructureServices(IConfiguration configuration)
         {
+            services.AddMediator(Application.AssemblyReference.Assembly, false);
             // Register WalletWriteDbContext
             services.AddDbContext<WalletWriteDbContext>(options =>
-                options.UseSqlServer(configuration.GetConnectionString("DefaultConnection")));
-            
+                options.UseSqlServer(configuration.GetConnectionString("WalletAccountingDb")));
+
             // Register WalletReadDbContext
             services.AddDbContextPool<WalletReadDbContext>(options =>
             {
-                var connectionString = configuration.GetConnectionString("DefaultConnection");
+                var connectionString = configuration.GetConnectionString("WalletAccountingDb");
                 options.UseSqlServer(connectionString, sqlOptions =>
                 {
                     sqlOptions.EnableRetryOnFailure(
@@ -37,7 +40,14 @@ public static class WalletInfrastructureExtensions
                 options.EnableThreadSafetyChecks(false);
             });
 
-            
+
+            services.AddScoped<IUnitOfWork>(provider =>
+            {
+                var walletContext = provider.GetRequiredService<WalletWriteDbContext>();
+                return new UnitOfWork(walletContext);
+            });
+
+
             services
                 .AddSingleton<IIdGenerator<Guid>, GuidGenerator>()
                 .AddScoped<IWalletCommandRepository, WalletCommandRepository>()

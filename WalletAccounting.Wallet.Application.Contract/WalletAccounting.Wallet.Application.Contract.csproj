@@ -11,8 +11,4 @@
       <ProjectReference Include="..\SharedKernel.Application\SharedKernel.Application.csproj" />
     </ItemGroup>
 
-    <ItemGroup>
-      <Folder Include="Wallets\Queries\" />
-    </ItemGroup>
-
 </Project>

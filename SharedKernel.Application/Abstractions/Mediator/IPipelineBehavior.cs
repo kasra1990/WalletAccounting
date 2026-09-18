@@ -5,5 +5,5 @@ public interface IPipelineBehavior<TRequest, TResponse>
     Task<TResponse> Handle(
         TRequest request,
         CancellationToken cancellationToken,
-        Func<TResponse> next);
+        Func<Task<TResponse>> next);
 }

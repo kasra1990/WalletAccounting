@@ -8,7 +8,9 @@
     <Project Path="SharedKernel.Application/SharedKernel.Application.csproj" />
     <Project Path="SharedKernel.Domain/SharedKernel.Domain.csproj" />
   </Folder>
-  <Folder Name="/Host/" />
+  <Folder Name="/Host/">
+    <Project Path="WalletAccounitg.API/WalletAccounitg.API.csproj" />
+  </Folder>
   <Folder Name="/Modules/" />
   <Folder Name="/Modules/Accounting/" />
   <Folder Name="/Modules/Identity/" />

@@ -8,7 +8,7 @@ public static class DependencyInjection
 {
     extension(IServiceCollection services)
     {
-        public IServiceCollection AddCatalogPresentation()
+        public IServiceCollection AddWalletPresentationServices()
         {
             return services
                 .AddValidatorsFromAssembly(AssemblyReference.Reference)
