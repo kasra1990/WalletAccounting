@@ -25,8 +25,9 @@ internal sealed class WalletQueryRepository(WalletReadDbContext readDbContext):I
 
     public async Task<PagedList<WalletTransactionResponse>> GetTransactionsAsync(Guid walletId, int pageNumber, int pageSize, CancellationToken cancellationToken = default)
     {
+        
         var query = readDbContext.WalletTransactions
-            .Where(x => x.WalletId == walletId);
+            .Where(x => x.WalletId.Value == walletId);
 
         var totalCount = await query.CountAsync(cancellationToken);
 
@@ -37,7 +38,7 @@ internal sealed class WalletQueryRepository(WalletReadDbContext readDbContext):I
             .Take(pageSize)
             .Select(x => new WalletTransactionResponse(
                 x.Id,
-                x.WalletId,
+                x.WalletId.Value,
                 x.Amount.Amount,
                 x.BalanceBefore.Amount,
                 x.BalanceAfter.Amount,
@@ -56,12 +57,12 @@ internal sealed class WalletQueryRepository(WalletReadDbContext readDbContext):I
     {
         return await readDbContext.WalletHolds
             .Where(x =>
-                x.WalletId == walletId &&
+                x.WalletId.Value == walletId &&
                 x.Status == WalletHoldStatus.Active)
             .OrderByDescending(x => x.PlacedOnUtc)
             .Select(x => new WalletHoldResponse(
                 x.Id,
-                x.WalletId,
+                x.WalletId.Value,
                 x.Amount.Amount,
                 x.Amount.CurrencyCode.Value,
                 x.Status.ToString(),

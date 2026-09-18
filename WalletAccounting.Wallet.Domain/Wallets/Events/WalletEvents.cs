@@ -1,29 +1,30 @@
 ﻿using SharedKernel.Domain.Primitives;
+using WalletAccounting.Wallet.Domain.Wallets.ValueObjects;
 
 namespace WalletAccounting.Wallet.Domain.Wallets.Events;
 
 internal sealed record WalletCreatedDomainEvent(
-    Guid WalletId,
+    WalletId WalletId,
     Guid UserId,
     string Currency,
     DateTime CreatedOnUtc,
     int AggregateVersion) : DomainEvent(WalletId, AggregateVersion);
 
 internal sealed record WalletActivatedDomainEvent(
-    Guid WalletId,
+    WalletId WalletId,
     int AggregateVersion) : DomainEvent(WalletId, AggregateVersion);
 
 internal sealed record WalletSuspendedDomainEvent(
-    Guid WalletId, 
+    WalletId WalletId, 
     int AggregateVersion) :DomainEvent(WalletId, AggregateVersion);
 
 internal sealed record WalletClosedDomainEvent(
-    Guid WalletId,
+    WalletId WalletId,
     DateTime ClosedOnUtc,
     int AggregateVersion) : DomainEvent(WalletId, AggregateVersion);
 
 internal sealed record WalletDepositedDomainEvent(
-    Guid WalletId,
+    WalletId WalletId,
     Guid UserId,
     decimal Amount,
     string CurrencyCode,
@@ -33,7 +34,7 @@ internal sealed record WalletDepositedDomainEvent(
 
 
 internal sealed record WalletWithdrawnDomainEvent(
-    Guid WalletId,
+    WalletId WalletId,
     Guid UserId,
     decimal Amount,
     string Currency,
@@ -42,7 +43,7 @@ internal sealed record WalletWithdrawnDomainEvent(
     int AggregateVersion) : DomainEvent(WalletId, AggregateVersion);
 
 internal sealed record WalletTransferDebitedDomainEvent(
-    Guid WalletId,
+    WalletId WalletId,
     Guid DestinationWalletId,
     Guid UserId,
     decimal Amount,
@@ -52,7 +53,7 @@ internal sealed record WalletTransferDebitedDomainEvent(
     int AggregateVersion) : DomainEvent(WalletId, AggregateVersion);
 
 internal sealed record WalletTransferCreditedDomainEvent(
-    Guid WalletId,
+    WalletId WalletId,
     Guid SourceWalletId,
     Guid UserId,
     decimal Amount,
@@ -62,7 +63,7 @@ internal sealed record WalletTransferCreditedDomainEvent(
     int AggregateVersion) : DomainEvent(WalletId, AggregateVersion);
 
 internal sealed record WalletHoldPlacedDomainEvent(
-    Guid WalletId,
+    WalletId WalletId,
     Guid HoldId,
     Guid UserId,
     decimal Amount,
@@ -73,7 +74,7 @@ internal sealed record WalletHoldPlacedDomainEvent(
     int AggregateVersion) : DomainEvent(WalletId, AggregateVersion);
 
 internal sealed record WalletHoldReleasedDomainEvent(
-    Guid WalletId,
+    WalletId WalletId,
     Guid HoldId,
     Guid UserId,
     decimal Amount,
@@ -83,7 +84,7 @@ internal sealed record WalletHoldReleasedDomainEvent(
     int AggregateVersion) : DomainEvent(WalletId, AggregateVersion);
     
 internal sealed record WalletHoldConsumedDomainEvent(
-    Guid WalletId,
+    WalletId WalletId,
     Guid HoldId,
     Guid UserId,
     decimal Amount,

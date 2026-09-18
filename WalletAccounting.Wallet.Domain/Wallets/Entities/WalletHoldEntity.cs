@@ -11,7 +11,7 @@ namespace WalletAccounting.Wallet.Domain.Wallets.Entities;
 /// </summary>
 internal sealed class WalletHoldEntity : EntityBase<Guid>
 {
-    public Guid WalletId { get; private set; }
+    public WalletId WalletId { get; private set; } = null!;
 
     public Money Amount { get; private set; } = null!;
 
@@ -26,10 +26,16 @@ internal sealed class WalletHoldEntity : EntityBase<Guid>
     public DateTime? CapturedOnUtc { get; private set; }
 
     public DateTime? ExpiresOnUtc { get; private set; }
+    
+    // For EF   
+    private WalletHoldEntity()
+    {
+    }
+
 
     private WalletHoldEntity(
         Guid id,
-        Guid walletId,
+        WalletId walletId,
         Money amount,
         TransactionReference reference,
         DateTime placedOnUtc,
@@ -45,7 +51,7 @@ internal sealed class WalletHoldEntity : EntityBase<Guid>
     }
 
     public static WalletHoldEntity Place(
-        Guid walletId,
+        WalletId walletId,
         Money amount,
         TransactionReference reference,
         DateTime placedOnUtc,

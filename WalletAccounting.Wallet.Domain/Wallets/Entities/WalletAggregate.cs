@@ -31,6 +31,7 @@ internal class WalletAggregate : AuditableAggregateRoot<WalletId>
 
     public Money TotalBalance => AvailableBalance + HeldBalance;
 
+    // For EF
     private WalletAggregate()
     {
     }
@@ -50,7 +51,7 @@ internal class WalletAggregate : AuditableAggregateRoot<WalletId>
         var wallet = new WalletAggregate();
 
         wallet.RaiseEvent(new WalletCreatedDomainEvent(
-            walletId.Value,
+            walletId,
             userId,
             currencyCode,
             createdOnUtc,
@@ -69,7 +70,7 @@ internal class WalletAggregate : AuditableAggregateRoot<WalletId>
                 .Transition(new CurrencyMustMatchRule(amount.CurrencyCode))
                 .EnsureValid()
             ).Tap(_ => RaiseEvent(new WalletDepositedDomainEvent(
-                Id.Value,
+                Id,
                 UserId,
                 amount.Amount,
                 amount.CurrencyCode.Value,
@@ -93,7 +94,7 @@ internal class WalletAggregate : AuditableAggregateRoot<WalletId>
             )
             .Tap(_ =>
                 RaiseEvent(new WalletWithdrawnDomainEvent(
-                    Id.Value,
+                    Id,
                     UserId,
                     amount.Amount,
                     amount.CurrencyCode.Value,
@@ -118,7 +119,7 @@ internal class WalletAggregate : AuditableAggregateRoot<WalletId>
             )
             .Tap(_ =>
                 RaiseEvent(new WalletTransferDebitedDomainEvent(
-                    Id.Value,
+                    Id,
                     destinationWalletId.Value,
                     UserId,
                     amount.Amount,
@@ -141,7 +142,7 @@ internal class WalletAggregate : AuditableAggregateRoot<WalletId>
             )
             .Tap(_ => 
                 RaiseEvent(new WalletTransferCreditedDomainEvent(
-                    Id.Value,
+                    Id,
                     sourceWalletId.Value,
                     UserId,
                     amount.Amount,
@@ -166,7 +167,7 @@ internal class WalletAggregate : AuditableAggregateRoot<WalletId>
             )
             .Tap(_ => 
                 RaiseEvent(new WalletHoldPlacedDomainEvent(
-                    Id.Value, 
+                    Id, 
                     Guid.NewGuid(), 
                     UserId, 
                     amount.Amount, 
@@ -188,7 +189,7 @@ internal class WalletAggregate : AuditableAggregateRoot<WalletId>
             {
                 var hold = _holds.First(x => x.Id == holdId);
                 RaiseEvent(new WalletHoldReleasedDomainEvent(
-                    Id.Value,
+                    Id,
                     hold.Id,
                     UserId,
                     hold.Amount.Amount,
@@ -204,21 +205,21 @@ internal class WalletAggregate : AuditableAggregateRoot<WalletId>
             .Transition(new WalletMustBeActiveRule())
             .Business(new WalletBalanceMustBeZeroToCloseRule())
             .EnsureValid()
-            .Apply(_ => RaiseEvent(new WalletClosedDomainEvent(Id.Value, closedOnUtc, Version + 1)));
+            .Apply(_ => RaiseEvent(new WalletClosedDomainEvent(Id, closedOnUtc, Version + 1)));
 
     public Result Suspend() =>
         DomainRuleChain
             .For(this)
             .Transition(new WalletCannotBeClosedRule())
             .EnsureValid()
-            .Apply(_ => RaiseEvent(new WalletSuspendedDomainEvent(Id.Value, Version + 1)));
+            .Apply(_ => RaiseEvent(new WalletSuspendedDomainEvent(Id, Version + 1)));
 
     public Result Activate() =>
         DomainRuleChain
             .For(this)
             .Transition(new WalletCannotBeClosedRule())
             .EnsureValid()
-            .Apply(_ => RaiseEvent(new WalletActivatedDomainEvent(Id.Value, Version + 1)));
+            .Apply(_ => RaiseEvent(new WalletActivatedDomainEvent(Id, Version + 1)));
     
 
 
@@ -234,7 +235,7 @@ internal class WalletAggregate : AuditableAggregateRoot<WalletId>
         switch (@event)
         {
             case WalletCreatedDomainEvent e:
-                Id =  WalletId.Create(e.WalletId).Value;
+                Id =  e.WalletId;
                 UserId = e.UserId;
                 Currency = CurrencyCode.FromCode(e.Currency).Value;
                 AvailableBalance = Money.Zero(Currency);

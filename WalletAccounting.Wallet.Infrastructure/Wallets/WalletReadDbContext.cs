@@ -8,11 +8,11 @@ internal sealed class WalletReadDbContext(DbContextOptions<WalletReadDbContext> 
     public DbSet<WalletAggregate> Wallets => Set<WalletAggregate>();
     public DbSet<WalletTransactionEntity> WalletTransactions => Set<WalletTransactionEntity>();
     public DbSet<WalletHoldEntity> WalletHolds => Set<WalletHoldEntity>();
-    
-    
+
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-   modelBuilder.ApplyConfigurationsFromAssembly(AssemblyReference.Assembly);
+        modelBuilder.ApplyConfigurationsFromAssembly(AssemblyReference.Assembly);
         base.OnModelCreating(modelBuilder);
     }
 }

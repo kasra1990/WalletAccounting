@@ -19,6 +19,7 @@ public static class WalletInfrastructureExtensions
         public IServiceCollection AddWalletInfrastructureServices(IConfiguration configuration)
         {
             services.AddMediator(Application.AssemblyReference.Assembly, false);
+            
             // Register WalletWriteDbContext
             services.AddDbContext<WalletWriteDbContext>(options =>
                 options.UseSqlServer(configuration.GetConnectionString("WalletAccountingDb")));

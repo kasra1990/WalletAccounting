@@ -11,7 +11,7 @@ namespace WalletAccounting.Wallet.Domain.Wallets.Entities;
 /// </summary>
 internal sealed class WalletTransactionEntity : EntityBase<Guid>
 {
-    public Guid WalletId { get; private set; }
+    public WalletId WalletId { get; private set; } = null!;
     public WalletTransactionType Type { get; private set; }
     public Money Amount { get; private set; }
     public Money BalanceBefore { get; private set; }
@@ -20,10 +20,14 @@ internal sealed class WalletTransactionEntity : EntityBase<Guid>
     public WalletTransactionStatus Status { get; private set; }
     public DateTime OccurredOnUtc { get; private set; }
 
+    // For EF
+    private WalletTransactionEntity()
+    {
+    }
 
     private WalletTransactionEntity(
         Guid id,
-        Guid walletId,
+        WalletId walletId,
         WalletTransactionType type,
         Money amount,
         Money balanceBefore,
@@ -45,7 +49,7 @@ internal sealed class WalletTransactionEntity : EntityBase<Guid>
     }
 
     public static WalletTransactionEntity Completed(
-        Guid walletId,
+        WalletId walletId,
         WalletTransactionType type,
         Money amount,
         Money balanceBefore,
