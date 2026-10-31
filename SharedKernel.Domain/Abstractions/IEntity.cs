@@ -1,5 +1,6 @@
 ﻿namespace SharedKernel.Domain.Abstractions;
 
+
 public interface IEntity
 {
 }

@@ -1,11 +1,11 @@
 {
   "version": 2,
-  "dgSpecHash": "tuFHHYTJY1I=",
+  "dgSpecHash": "0sMmvYxFOak=",
   "success": true,
   "projectFilePath": "D:\\My Project\\WalletAccounting\\WalletAccounting\\Framework.Presentation\\Framework.Presentation.csproj",
   "expectedPackageFiles": [
-    "C:\\Users\\LOQ\\.nuget\\packages\\fluentvalidation\\12.1.1\\fluentvalidation.12.1.1.nupkg.sha512",
-    "C:\\Users\\LOQ\\.nuget\\packages\\fluentvalidation.dependencyinjectionextensions\\12.1.1\\fluentvalidation.dependencyinjectionextensions.12.1.1.nupkg.sha512"
+    "C:\\Users\\LOQ\\.nuget\\packages\\fluentvalidation\\12.2.0\\fluentvalidation.12.2.0.nupkg.sha512",
+    "C:\\Users\\LOQ\\.nuget\\packages\\fluentvalidation.dependencyinjectionextensions\\12.2.0\\fluentvalidation.dependencyinjectionextensions.12.2.0.nupkg.sha512"
   ],
   "logs": []
 }
