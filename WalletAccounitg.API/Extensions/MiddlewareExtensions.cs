@@ -1,5 +1,6 @@
 ﻿using Framework.Presentation.Extensions;
 using Scalar.AspNetCore;
+using Serilog;
 
 namespace WalletAccounting.API.Extensions;
 
@@ -15,6 +16,7 @@ public static class MiddlewareExtensions
                 app.MapScalarApiReference();
                 app.MapGet("/", () => Results.Redirect("/scalar")).WithTags("Root");
             }
+
             app.MapEndpoints();
             app.UseHttpsRedirection();
         }

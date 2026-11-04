@@ -16,7 +16,7 @@ public sealed class GetWalletTransactionsQueryHandler(
         CancellationToken cancellationToken)
     {
         var result = await repository.GetTransactionsAsync(
-            request.WalletId, request.PageNumber!.Value, request.PageSize!.Value, cancellationToken);
+            request.WalletId, request.PageNumber.Value, request.PageSize.Value, cancellationToken);
         return Result<PagedList<WalletTransactionResponse>>.Success(result);
     }
 }

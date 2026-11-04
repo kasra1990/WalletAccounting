@@ -1,4 +1,5 @@
-﻿using WalletAccounting.Wallet.Infrastructure;
+﻿
+using WalletAccounting.Wallet.Infrastructure;
 using WalletAccounting.Wallet.Presentation;
 
 namespace WalletAccounting.API.Extensions;
@@ -15,4 +16,6 @@ public static class ServiceExtensions
                 .AddOpenApi();
         }
     }
+    
+
 }

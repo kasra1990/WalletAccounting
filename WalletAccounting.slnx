@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/Aspire/">
+    <Project Path="WalletAccounting.Aspire/WalletAccounting.Aspire.csproj" />
+  </Folder>
   <Folder Name="/BuildingBlocks/" />
   <Folder Name="/BuildingBlocks/Framework/">
     <Project Path="Framework.Infrastructure/Framework.Infrastructure.csproj" />

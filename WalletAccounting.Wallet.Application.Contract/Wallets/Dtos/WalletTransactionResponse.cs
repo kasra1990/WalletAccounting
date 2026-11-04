@@ -2,7 +2,7 @@
 
 public sealed record WalletTransactionResponse(
     Guid Id,
-    Guid WalletId,
+    Guid? WalletId,
     decimal Amount,
     decimal BalanceBefore,
     decimal BalanceAfter,

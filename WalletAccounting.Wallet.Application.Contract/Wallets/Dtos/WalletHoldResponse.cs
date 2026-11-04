@@ -2,10 +2,10 @@
 
 public sealed record WalletHoldResponse(
     Guid Id,
-    Guid WalletId,
-    decimal Amount,
-    string CurrencyCode,
-    string Status,
-    string Reference,
-    DateTime PlacedOnUtc,
+    Guid? WalletId,
+    decimal? Amount,
+    string? CurrencyCode,
+    string? Status,
+    string? Reference,
+    DateTime? PlacedOnUtc,
     DateTime? ExpiresOnUtc);

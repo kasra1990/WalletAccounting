@@ -3,6 +3,7 @@ using SharedKernel.Application.Abstractions.Query;
 using WalletAccounting.Wallet.Application.Contract.Wallets;
 using WalletAccounting.Wallet.Application.Contract.Wallets.Dtos;
 using WalletAccounting.Wallet.Domain.Wallets.Enums;
+using WalletAccounting.Wallet.Domain.Wallets.ValueObjects;
 
 namespace WalletAccounting.Wallet.Infrastructure.Wallets.Repositories;
 
@@ -10,8 +11,9 @@ internal sealed class WalletQueryRepository(WalletReadDbContext readDbContext):I
 {
     public async Task<WalletBalanceResponse?> GetBalanceAsync(Guid walletId, CancellationToken cancellationToken = default)
     {
-        return await readDbContext.Wallets
-            .Where(x => x.Id.Value == walletId)
+        var currentWalletId = WalletId.Create(walletId); 
+        var result =  await readDbContext.Wallets
+            .Where(x => x.Id == currentWalletId.Value)
             .Select(x => new WalletBalanceResponse(
                 x.Id.Value,
                 x.UserId,
@@ -21,13 +23,15 @@ internal sealed class WalletQueryRepository(WalletReadDbContext readDbContext):I
                 x.AvailableBalance.CurrencyCode.Value,
                 x.Status.ToString()))
             .FirstOrDefaultAsync(cancellationToken);
+        return result;
     }
 
     public async Task<PagedList<WalletTransactionResponse>> GetTransactionsAsync(Guid walletId, int pageNumber, int pageSize, CancellationToken cancellationToken = default)
     {
         
+        var currentWalletId = WalletId.Create(walletId); 
         var query = readDbContext.WalletTransactions
-            .Where(x => x.WalletId.Value == walletId);
+            .Where(x => x.WalletId == currentWalletId.Value);
 
         var totalCount = await query.CountAsync(cancellationToken);
 
@@ -55,9 +59,10 @@ internal sealed class WalletQueryRepository(WalletReadDbContext readDbContext):I
 
     public async Task<IReadOnlyList<WalletHoldResponse>> GetActiveHoldsAsync(Guid walletId, CancellationToken cancellationToken = default)
     {
-        return await readDbContext.WalletHolds
+        var currentWalletId = WalletId.Create(walletId); 
+        var r=  await readDbContext.WalletHolds
             .Where(x =>
-                x.WalletId.Value == walletId &&
+                x.WalletId == currentWalletId.Value &&
                 x.Status == WalletHoldStatus.Active)
             .OrderByDescending(x => x.PlacedOnUtc)
             .Select(x => new WalletHoldResponse(
@@ -70,5 +75,6 @@ internal sealed class WalletQueryRepository(WalletReadDbContext readDbContext):I
                 x.PlacedOnUtc,
                 x.ExpiresOnUtc))
             .ToListAsync(cancellationToken);
+        return r;
     }
 }

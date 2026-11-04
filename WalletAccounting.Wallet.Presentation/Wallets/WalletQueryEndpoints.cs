@@ -1,4 +1,5 @@
 ﻿using Framework.Presentation;
+using Framework.Presentation.Extensions;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
@@ -23,8 +24,9 @@ public sealed class WalletQueryEndpoints:IEndpoint
                 IDispatcher dispatcher,
                 CancellationToken cancellationToken) =>
             {
+                
                 var result = await dispatcher.Send(new GetWalletBalanceQuery(walletId), cancellationToken);
-                return Results.Ok(result);
+                return result.ToHttpResult();
             }).Produces<Result<WalletBalanceResponse>>();
 
         group.MapGet(
@@ -36,14 +38,13 @@ public sealed class WalletQueryEndpoints:IEndpoint
                 IDispatcher dispatcher,
                 CancellationToken cancellationToken) =>
             {
-                var result = await dispatcher.Send(
-                    new GetWalletTransactionsQuery(
-                        walletId,
-                        pageNumber,
-                        pageSize),
-                    cancellationToken);
-
-                return Results.Ok(result);
+                var query = new GetWalletTransactionsQuery(walletId)
+                {
+                    PageNumber = pageNumber,
+                    PageSize = pageSize,
+                };
+                var result = await dispatcher.Send(query, cancellationToken);
+                return result.ToHttpResult();
             }).Produces<Result<PagedList<WalletTransactionResponse>>>();
 
         group.MapGet(
@@ -54,7 +55,7 @@ public sealed class WalletQueryEndpoints:IEndpoint
                 CancellationToken cancellationToken) =>
             {
                 var result = await dispatcher.Send(new GetActiveWalletHoldsQuery(walletId), cancellationToken);
-                return Results.Ok(result);
+                return result.ToHttpResult();
             }).Produces<Result<IReadOnlyList<WalletHoldResponse>>>();
 
     }
