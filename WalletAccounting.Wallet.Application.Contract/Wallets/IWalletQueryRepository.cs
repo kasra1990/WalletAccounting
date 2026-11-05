@@ -11,8 +11,8 @@ public interface IWalletQueryRepository
 
     Task<PagedList<WalletTransactionResponse>> GetTransactionsAsync(
         Guid walletId,
-        int pageNumber,
-        int pageSize,
+        int? pageNumber,
+        int? pageSize,
         CancellationToken cancellationToken = default);
 
     Task<IReadOnlyList<WalletHoldResponse>> GetActiveHoldsAsync(

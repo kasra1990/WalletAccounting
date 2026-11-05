@@ -1,4 +1,6 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using System.Linq.Dynamic.Core;
+using Framework.Infrastructure;
+using Microsoft.EntityFrameworkCore;
 using SharedKernel.Application.Abstractions.Query;
 using WalletAccounting.Wallet.Application.Contract.Wallets;
 using WalletAccounting.Wallet.Application.Contract.Wallets.Dtos;
@@ -26,20 +28,17 @@ internal sealed class WalletQueryRepository(WalletReadDbContext readDbContext):I
         return result;
     }
 
-    public async Task<PagedList<WalletTransactionResponse>> GetTransactionsAsync(Guid walletId, int pageNumber, int pageSize, CancellationToken cancellationToken = default)
+    public async Task<PagedList<WalletTransactionResponse>> GetTransactionsAsync(Guid walletId, int? pageNumber, int? pageSize, CancellationToken cancellationToken = default)
     {
         
         var currentWalletId = WalletId.Create(walletId); 
         var query = readDbContext.WalletTransactions
             .Where(x => x.WalletId == currentWalletId.Value);
 
-        var totalCount = await query.CountAsync(cancellationToken);
 
         var items = await query
             .OrderByDescending(x => x.OccurredOnUtc)
             .ThenByDescending(x => x.Id)
-            .Skip((pageNumber - 1) * pageSize)
-            .Take(pageSize)
             .Select(x => new WalletTransactionResponse(
                 x.Id,
                 x.WalletId.Value,
@@ -50,11 +49,9 @@ internal sealed class WalletQueryRepository(WalletReadDbContext readDbContext):I
                 x.Status.ToString(),
                 x.Reference.Value,
                 x.OccurredOnUtc))
-            .ToListAsync(cancellationToken);
+            .Page(pageSize,pageNumber);
 
-        return new PagedList<WalletTransactionResponse>(
-            items,
-            totalCount);
+        return items;
     }
 
     public async Task<IReadOnlyList<WalletHoldResponse>> GetActiveHoldsAsync(Guid walletId, CancellationToken cancellationToken = default)

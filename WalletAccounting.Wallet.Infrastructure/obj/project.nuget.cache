@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "cJd4sAMvLnQ=",
+  "dgSpecHash": "Nwgt54Om8ag=",
   "success": true,
   "projectFilePath": "D:\\My Project\\WalletAccounting\\WalletAccounting\\WalletAccounting.Wallet.Infrastructure\\WalletAccounting.Wallet.Infrastructure.csproj",
   "expectedPackageFiles": [
@@ -23,6 +23,7 @@
     "C:\\Users\\LOQ\\.nuget\\packages\\microsoft.entityframeworkcore.abstractions\\10.0.14\\microsoft.entityframeworkcore.abstractions.10.0.14.nupkg.sha512",
     "C:\\Users\\LOQ\\.nuget\\packages\\microsoft.entityframeworkcore.analyzers\\10.0.14\\microsoft.entityframeworkcore.analyzers.10.0.14.nupkg.sha512",
     "C:\\Users\\LOQ\\.nuget\\packages\\microsoft.entityframeworkcore.design\\10.0.14\\microsoft.entityframeworkcore.design.10.0.14.nupkg.sha512",
+    "C:\\Users\\LOQ\\.nuget\\packages\\microsoft.entityframeworkcore.dynamiclinq\\10.7.4\\microsoft.entityframeworkcore.dynamiclinq.10.7.4.nupkg.sha512",
     "C:\\Users\\LOQ\\.nuget\\packages\\microsoft.entityframeworkcore.relational\\10.0.14\\microsoft.entityframeworkcore.relational.10.0.14.nupkg.sha512",
     "C:\\Users\\LOQ\\.nuget\\packages\\microsoft.entityframeworkcore.sqlserver\\10.0.14\\microsoft.entityframeworkcore.sqlserver.10.0.14.nupkg.sha512",
     "C:\\Users\\LOQ\\.nuget\\packages\\microsoft.extensions.caching.abstractions\\10.0.14\\microsoft.extensions.caching.abstractions.10.0.14.nupkg.sha512",
@@ -75,6 +76,7 @@
     "C:\\Users\\LOQ\\.nuget\\packages\\system.configuration.configurationmanager\\9.0.11\\system.configuration.configurationmanager.9.0.11.nupkg.sha512",
     "C:\\Users\\LOQ\\.nuget\\packages\\system.diagnostics.eventlog\\9.0.11\\system.diagnostics.eventlog.9.0.11.nupkg.sha512",
     "C:\\Users\\LOQ\\.nuget\\packages\\system.identitymodel.tokens.jwt\\7.7.1\\system.identitymodel.tokens.jwt.7.7.1.nupkg.sha512",
+    "C:\\Users\\LOQ\\.nuget\\packages\\system.linq.dynamic.core\\1.7.4\\system.linq.dynamic.core.1.7.4.nupkg.sha512",
     "C:\\Users\\LOQ\\.nuget\\packages\\system.memory.data\\8.0.1\\system.memory.data.8.0.1.nupkg.sha512",
     "C:\\Users\\LOQ\\.nuget\\packages\\system.security.cryptography.pkcs\\9.0.11\\system.security.cryptography.pkcs.9.0.11.nupkg.sha512",
     "C:\\Users\\LOQ\\.nuget\\packages\\system.security.cryptography.protecteddata\\9.0.11\\system.security.cryptography.protecteddata.9.0.11.nupkg.sha512"

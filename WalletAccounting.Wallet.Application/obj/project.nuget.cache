@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "VG9SfmKQuvU=",
+  "dgSpecHash": "Qi/nPPnOsOQ=",
   "success": true,
   "projectFilePath": "D:\\My Project\\WalletAccounting\\WalletAccounting\\WalletAccounting.Wallet.Application\\WalletAccounting.Wallet.Application.csproj",
   "expectedPackageFiles": [
@@ -9,6 +9,7 @@
     "C:\\Users\\LOQ\\.nuget\\packages\\microsoft.entityframeworkcore\\10.0.14\\microsoft.entityframeworkcore.10.0.14.nupkg.sha512",
     "C:\\Users\\LOQ\\.nuget\\packages\\microsoft.entityframeworkcore.abstractions\\10.0.14\\microsoft.entityframeworkcore.abstractions.10.0.14.nupkg.sha512",
     "C:\\Users\\LOQ\\.nuget\\packages\\microsoft.entityframeworkcore.analyzers\\10.0.14\\microsoft.entityframeworkcore.analyzers.10.0.14.nupkg.sha512",
+    "C:\\Users\\LOQ\\.nuget\\packages\\microsoft.entityframeworkcore.dynamiclinq\\10.7.4\\microsoft.entityframeworkcore.dynamiclinq.10.7.4.nupkg.sha512",
     "C:\\Users\\LOQ\\.nuget\\packages\\microsoft.extensions.caching.abstractions\\10.0.14\\microsoft.extensions.caching.abstractions.10.0.14.nupkg.sha512",
     "C:\\Users\\LOQ\\.nuget\\packages\\microsoft.extensions.caching.memory\\10.0.14\\microsoft.extensions.caching.memory.10.0.14.nupkg.sha512",
     "C:\\Users\\LOQ\\.nuget\\packages\\microsoft.extensions.configuration\\10.0.0\\microsoft.extensions.configuration.10.0.0.nupkg.sha512",
@@ -33,7 +34,8 @@
     "C:\\Users\\LOQ\\.nuget\\packages\\serilog.sinks.console\\6.1.1\\serilog.sinks.console.6.1.1.nupkg.sha512",
     "C:\\Users\\LOQ\\.nuget\\packages\\serilog.sinks.debug\\3.0.0\\serilog.sinks.debug.3.0.0.nupkg.sha512",
     "C:\\Users\\LOQ\\.nuget\\packages\\serilog.sinks.file\\7.0.0\\serilog.sinks.file.7.0.0.nupkg.sha512",
-    "C:\\Users\\LOQ\\.nuget\\packages\\serilog.sinks.seq\\9.1.0\\serilog.sinks.seq.9.1.0.nupkg.sha512"
+    "C:\\Users\\LOQ\\.nuget\\packages\\serilog.sinks.seq\\9.1.0\\serilog.sinks.seq.9.1.0.nupkg.sha512",
+    "C:\\Users\\LOQ\\.nuget\\packages\\system.linq.dynamic.core\\1.7.4\\system.linq.dynamic.core.1.7.4.nupkg.sha512"
   ],
   "logs": []
 }
