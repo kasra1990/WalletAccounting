@@ -1,13 +1,11 @@
 ﻿using SharedKernel.Domain.Exceptions;
 using SharedKernel.Domain.Results;
-using SharedKernel.Domain.ValueObjects;
-using WalletAccounting.Wallet.Domain.Wallets.Errors;
-using WalletAccounting.Wallet.Domain.Wallets.Rules;
-using WalletAccounting.Wallet.Domain.Wallets.Rules.Validations;
+using SharedKernel.Domain.ValueObjects.Errors;
+using SharedKernel.Domain.ValueObjects.Rules;
 
-namespace WalletAccounting.Wallet.Domain.Wallets.ValueObjects;
+namespace SharedKernel.Domain.ValueObjects;
 
-internal sealed record Money
+public sealed record Money
 {
     public decimal Amount { get; }
     public CurrencyCode CurrencyCode { get; }
@@ -41,7 +39,7 @@ internal sealed record Money
     private void EnsureSameCurrency(Money other)
     {
         if (!CurrencyCode.Equals(other.CurrencyCode))
-            throw new DomainException(WalletErrors.MoneyError.CurrencyMismatch);
+            throw new DomainException(MoneyError.CurrencyMismatch);
     }
     
     public static Money operator +(Money left, Money right) => left.Add(right);

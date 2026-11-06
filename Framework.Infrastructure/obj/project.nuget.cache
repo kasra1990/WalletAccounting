@@ -37,5 +37,15 @@
     "C:\\Users\\LOQ\\.nuget\\packages\\serilog.sinks.seq\\9.1.0\\serilog.sinks.seq.9.1.0.nupkg.sha512",
     "C:\\Users\\LOQ\\.nuget\\packages\\system.linq.dynamic.core\\1.7.4\\system.linq.dynamic.core.1.7.4.nupkg.sha512"
   ],
-  "logs": []
+  "logs": [
+    {
+      "code": "NU1900",
+      "level": "Warning",
+      "message": "Error occurred while getting package vulnerability data: Unable to load the service index for source https://api.nuget.org/v3/index.json.",
+      "projectPath": "D:\\My Project\\WalletAccounting\\WalletAccounting\\Framework.Infrastructure\\Framework.Infrastructure.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\My Project\\WalletAccounting\\WalletAccounting\\Framework.Infrastructure\\Framework.Infrastructure.csproj",
+      "targetGraphs": []
+    }
+  ]
 }

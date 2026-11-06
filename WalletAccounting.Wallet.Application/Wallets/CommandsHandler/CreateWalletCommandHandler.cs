@@ -2,6 +2,7 @@
 using SharedKernel.Application.Abstractions.Identity;
 using SharedKernel.Application.Abstractions.Mediator;
 using SharedKernel.Domain.Results;
+using SharedKernel.Domain.ValueObjects;
 using WalletAccounting.Wallet.Application.Contract.Wallets.Commands;
 using WalletAccounting.Wallet.Application.Contract.Wallets.Dtos;
 using WalletAccounting.Wallet.Domain.Wallets;

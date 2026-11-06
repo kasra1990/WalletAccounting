@@ -6,9 +6,4 @@
         <Nullable>enable</Nullable>
     </PropertyGroup>
 
-    <ItemGroup>
-      <Folder Include="ValueObjects\Errors\" />
-      <Folder Include="ValueObjects\Rules\" />
-    </ItemGroup>
-
 </Project>

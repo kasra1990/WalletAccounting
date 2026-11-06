@@ -1,6 +1,7 @@
 ﻿using Framework.Infrastructure.Abstraction;
 using SharedKernel.Application.Abstractions.Mediator;
 using SharedKernel.Domain.Results;
+using SharedKernel.Domain.ValueObjects;
 using WalletAccounting.Wallet.Application.Contract.Wallets.Commands;
 using WalletAccounting.Wallet.Domain.Wallets;
 using WalletAccounting.Wallet.Domain.Wallets.Errors;

@@ -3,6 +3,7 @@ using SharedKernel.Domain.Primitives;
 using SharedKernel.Domain.Results;
 using SharedKernel.Domain.Rules.Domain;
 using SharedKernel.Domain.Rules.Invariant;
+using SharedKernel.Domain.ValueObjects;
 using WalletAccounting.Wallet.Domain.Wallets.Enums;
 using WalletAccounting.Wallet.Domain.Wallets.Errors;
 using WalletAccounting.Wallet.Domain.Wallets.Events;

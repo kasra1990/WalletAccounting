@@ -1,10 +1,8 @@
 ﻿using SharedKernel.Domain.Results;
-using SharedKernel.Domain.Rules;
 using SharedKernel.Domain.Rules.Domain;
-using SharedKernel.Domain.ValueObjects;
-using WalletAccounting.Wallet.Domain.Wallets.Errors;
+using SharedKernel.Domain.ValueObjects.Errors;
 
-namespace WalletAccounting.Wallet.Domain.Wallets.Rules.Validations;
+namespace SharedKernel.Domain.ValueObjects.Rules;
 
 internal class MoneyRules : IValueObjectRules<decimal>
 {
@@ -16,6 +14,6 @@ internal class MoneyRules : IValueObjectRules<decimal>
     {
         return ValidationChain
             .For(amount)
-            .Ensure(DecimalRules.IsPositive, WalletErrors.MoneyError.AmountNegative);
+            .Ensure(DecimalRules.IsPositive, MoneyError.AmountNegative);
     }
 }

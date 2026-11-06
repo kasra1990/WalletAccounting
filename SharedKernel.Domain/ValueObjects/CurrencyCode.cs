@@ -1,11 +1,9 @@
 ﻿using SharedKernel.Domain.Results;
-using SharedKernel.Domain.ValueObjects;
-using WalletAccounting.Wallet.Domain.Wallets.Rules;
-using WalletAccounting.Wallet.Domain.Wallets.Rules.Validations;
+using SharedKernel.Domain.ValueObjects.Rules;
 
-namespace WalletAccounting.Wallet.Domain.Wallets.ValueObjects;
+namespace SharedKernel.Domain.ValueObjects;
 
-internal sealed record CurrencyCode
+public sealed record CurrencyCode
 {
     public string Value { get; }
 

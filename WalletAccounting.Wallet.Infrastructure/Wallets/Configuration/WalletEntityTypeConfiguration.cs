@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using SharedKernel.Domain.ValueObjects;
 using WalletAccounting.Wallet.Domain.Wallets.Entities;
 using WalletAccounting.Wallet.Domain.Wallets.ValueObjects;
 
