@@ -3,6 +3,7 @@ using SharedKernel.Domain.Rules.Domain;
 using SharedKernel.Domain.ValueObjects;
 using SharedKernel.Domain.ValueObjects.Errors;
 using WalletAccounting.Accounting.Domain.Entities;
+using WalletAccounting.Accounting.Domain.JournalEntries.Entities;
 
 namespace WalletAccounting.Accounting.Domain.Rules.Transitions;
 

@@ -10,4 +10,8 @@
       <ProjectReference Include="..\SharedKernel.Domain\SharedKernel.Domain.csproj" />
     </ItemGroup>
 
+    <ItemGroup>
+      <Folder Include="JournalEntries\" />
+    </ItemGroup>
+
 </Project>

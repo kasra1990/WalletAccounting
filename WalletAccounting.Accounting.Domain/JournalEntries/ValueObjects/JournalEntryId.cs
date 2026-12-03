@@ -1,9 +1,9 @@
 ﻿using SharedKernel.Domain.Primitives;
 using SharedKernel.Domain.Results;
 using SharedKernel.Domain.Rules.Domain;
-using WalletAccounting.Accounting.Domain.Errors;
+using WalletAccounting.Accounting.Domain.JournalEntries.Errors;
 
-namespace WalletAccounting.Accounting.Domain.ValueObjects;
+namespace WalletAccounting.Accounting.Domain.JournalEntries.ValueObjects;
 
 internal record JournalEntryId : IdBase<Guid>
 {

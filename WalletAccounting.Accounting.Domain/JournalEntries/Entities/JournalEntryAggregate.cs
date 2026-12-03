@@ -4,14 +4,16 @@ using SharedKernel.Domain.Results;
 using SharedKernel.Domain.Rules.Domain;
 using SharedKernel.Domain.Rules.Invariant;
 using SharedKernel.Domain.ValueObjects;
+using WalletAccounting.Accounting.Domain.Entities;
 using WalletAccounting.Accounting.Domain.Enums;
-using WalletAccounting.Accounting.Domain.Errors;
 using WalletAccounting.Accounting.Domain.Events;
-using WalletAccounting.Accounting.Domain.Rules.Business;
+using WalletAccounting.Accounting.Domain.JournalEntries.Errors;
+using WalletAccounting.Accounting.Domain.JournalEntries.Rules.Business;
+using WalletAccounting.Accounting.Domain.JournalEntries.ValueObjects;
 using WalletAccounting.Accounting.Domain.Rules.Transitions;
 using WalletAccounting.Accounting.Domain.ValueObjects;
 
-namespace WalletAccounting.Accounting.Domain.Entities;
+namespace WalletAccounting.Accounting.Domain.JournalEntries.Entities;
 
 internal sealed class JournalEntryAggregate : AggregateRoot<JournalEntryId>
 {

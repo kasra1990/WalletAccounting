@@ -4,7 +4,7 @@ using System.Text;
 using SharedKernel.Domain.Primitives;
 using SharedKernel.Domain.Results;
 using SharedKernel.Domain.Rules.Domain;
-using WalletAccounting.Accounting.Domain.Errors;
+using AccountErrors = WalletAccounting.Accounting.Domain.JournalEntries.Errors.AccountErrors;
 
 namespace WalletAccounting.Accounting.Domain.ValueObjects;
 

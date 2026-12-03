@@ -1,6 +1,7 @@
 ﻿using SharedKernel.Domain.Primitives;
 using SharedKernel.Domain.ValueObjects;
 using WalletAccounting.Accounting.Domain.Enums;
+using WalletAccounting.Accounting.Domain.JournalEntries.ValueObjects;
 using WalletAccounting.Accounting.Domain.ValueObjects;
 
 namespace WalletAccounting.Accounting.Domain.Events;
