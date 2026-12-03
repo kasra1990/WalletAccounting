@@ -1,0 +1,13 @@
+D:\My Project\WalletAccounting\WalletAccounting\WalletAccounting.Accounting.Application.Contract\bin\Debug\net10.0\WalletAccounting.Accounting.Application.Contract.deps.json
+D:\My Project\WalletAccounting\WalletAccounting\WalletAccounting.Accounting.Application.Contract\bin\Debug\net10.0\WalletAccounting.Accounting.Application.Contract.dll
+D:\My Project\WalletAccounting\WalletAccounting\WalletAccounting.Accounting.Application.Contract\bin\Debug\net10.0\WalletAccounting.Accounting.Application.Contract.pdb
+D:\My Project\WalletAccounting\WalletAccounting\WalletAccounting.Accounting.Application.Contract\obj\Debug\net10.0\WalletAccounting.Accounting.Application.Contract.GeneratedMSBuildEditorConfig.editorconfig
+D:\My Project\WalletAccounting\WalletAccounting\WalletAccounting.Accounting.Application.Contract\obj\Debug\net10.0\WalletAccounting.Accounting.Application.Contract.AssemblyInfoInputs.cache
+D:\My Project\WalletAccounting\WalletAccounting\WalletAccounting.Accounting.Application.Contract\obj\Debug\net10.0\WalletAccounting.Accounting.Application.Contract.AssemblyInfo.cs
+D:\My Project\WalletAccounting\WalletAccounting\WalletAccounting.Accounting.Application.Contract\obj\Debug\net10.0\WalletAccounting.Accounting.Application.Contract.csproj.CoreCompileInputs.cache
+D:\My Project\WalletAccounting\WalletAccounting\WalletAccounting.Accounting.Application.Contract\obj\Debug\net10.0\WalletAccounting.Accounting.Application.Contract.sourcelink.json
+D:\My Project\WalletAccounting\WalletAccounting\WalletAccounting.Accounting.Application.Contract\obj\Debug\net10.0\WalletAccounting.Accounting.Application.Contract.dll
+D:\My Project\WalletAccounting\WalletAccounting\WalletAccounting.Accounting.Application.Contract\obj\Debug\net10.0\refint\WalletAccounting.Accounting.Application.Contract.dll
+D:\My Project\WalletAccounting\WalletAccounting\WalletAccounting.Accounting.Application.Contract\obj\Debug\net10.0\WalletAccounting.Accounting.Application.Contract.pdb
+D:\My Project\WalletAccounting\WalletAccounting\WalletAccounting.Accounting.Application.Contract\obj\Debug\net10.0\ref\WalletAccounting.Accounting.Application.Contract.dll
+D:\My Project\WalletAccounting\WalletAccounting\WalletAccounting.Accounting.Application.Contract\obj\Debug\net10.0\WalletAc.96F9CAFF.Up2Date

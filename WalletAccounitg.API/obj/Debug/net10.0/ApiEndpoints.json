@@ -1,0 +1,294 @@
+[
+  {
+    "ContainingType": "WalletAccounting.API.Extensions.MiddlewareExtensions\u002B\u003C\u003Ec",
+    "Method": "\u003CUseMiddleware\u003Eb__1_0",
+    "RelativePath": "",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ],
+    "Tags": [
+      "Root"
+    ]
+  },
+  {
+    "ContainingType": "WalletAccounting.Wallet.Presentation.Wallets.WalletEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapEndpoint\u003Eb__0_0",
+    "RelativePath": "api/v1/wallets/",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "command",
+        "Type": "WalletAccounting.Wallet.Application.Contract.Wallets.Commands.CreateWalletCommand",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "SharedKernel.Domain.Results.Result\u00601[[WalletAccounting.Wallet.Application.Contract.Wallets.Dtos.CreateWalletResult, WalletAccounting.Wallet.Application.Contract, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "application/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "Tags": [
+      "Wallets"
+    ]
+  },
+  {
+    "ContainingType": "WalletAccounting.Wallet.Presentation.Wallets.WalletEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapEndpoint\u003Eb__0_1",
+    "RelativePath": "api/v1/wallets/{id:guid}/deposit",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      },
+      {
+        "Name": "request",
+        "Type": "WalletAccounting.Wallet.Presentation.Requests.DepositMoneyRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "SharedKernel.Domain.Results.Result",
+        "MediaTypes": [
+          "application/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "Tags": [
+      "Wallets"
+    ]
+  },
+  {
+    "ContainingType": "WalletAccounting.Wallet.Presentation.Wallets.WalletEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapEndpoint\u003Eb__0_4",
+    "RelativePath": "api/v1/wallets/{id:guid}/holds",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      },
+      {
+        "Name": "request",
+        "Type": "WalletAccounting.Wallet.Presentation.Requests.PlaceHoldRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "SharedKernel.Domain.Results.Result",
+        "MediaTypes": [
+          "application/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "Tags": [
+      "Wallets"
+    ]
+  },
+  {
+    "ContainingType": "WalletAccounting.Wallet.Presentation.Wallets.WalletEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapEndpoint\u003Eb__0_5",
+    "RelativePath": "api/v1/wallets/{id:guid}/holds/{holdId:guid}/release",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      },
+      {
+        "Name": "holdId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "SharedKernel.Domain.Results.Result",
+        "MediaTypes": [
+          "application/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "Tags": [
+      "Wallets"
+    ]
+  },
+  {
+    "ContainingType": "WalletAccounting.Wallet.Presentation.Wallets.WalletEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapEndpoint\u003Eb__0_2",
+    "RelativePath": "api/v1/wallets/{id:guid}/withdraw",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      },
+      {
+        "Name": "request",
+        "Type": "WalletAccounting.Wallet.Presentation.Requests.WithdrawMoneyRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "SharedKernel.Domain.Results.Result",
+        "MediaTypes": [
+          "application/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "Tags": [
+      "Wallets"
+    ]
+  },
+  {
+    "ContainingType": "WalletAccounting.Wallet.Presentation.Wallets.WalletQueryEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapEndpoint\u003Eb__0_0",
+    "RelativePath": "api/v1/wallets/{walletId:guid}/balance",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "walletId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "SharedKernel.Domain.Results.Result\u00601[[WalletAccounting.Wallet.Application.Contract.Wallets.Dtos.WalletBalanceResponse, WalletAccounting.Wallet.Application.Contract, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "application/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "Tags": [
+      "Wallet Queries"
+    ]
+  },
+  {
+    "ContainingType": "WalletAccounting.Wallet.Presentation.Wallets.WalletQueryEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapEndpoint\u003Eb__0_2",
+    "RelativePath": "api/v1/wallets/{walletId:guid}/holds",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "walletId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "SharedKernel.Domain.Results.Result\u00601[[System.Collections.Generic.IReadOnlyList\u00601[[WalletAccounting.Wallet.Application.Contract.Wallets.Dtos.WalletHoldResponse, WalletAccounting.Wallet.Application.Contract, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "MediaTypes": [
+          "application/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "Tags": [
+      "Wallet Queries"
+    ]
+  },
+  {
+    "ContainingType": "WalletAccounting.Wallet.Presentation.Wallets.WalletQueryEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapEndpoint\u003Eb__0_1",
+    "RelativePath": "api/v1/wallets/{walletId:guid}/transactions",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "walletId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      },
+      {
+        "Name": "pageNumber",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "pageSize",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "SharedKernel.Domain.Results.Result\u00601[[SharedKernel.Application.Abstractions.Query.PagedList\u00601[[WalletAccounting.Wallet.Application.Contract.Wallets.Dtos.WalletTransactionResponse, WalletAccounting.Wallet.Application.Contract, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], SharedKernel.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "application/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "Tags": [
+      "Wallet Queries"
+    ]
+  },
+  {
+    "ContainingType": "WalletAccounting.Wallet.Presentation.Wallets.WalletEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CMapEndpoint\u003Eb__0_3",
+    "RelativePath": "api/v1/wallets/transfers",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "command",
+        "Type": "WalletAccounting.Wallet.Application.Contract.Wallets.Commands.TransferMoneyCommand",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "SharedKernel.Domain.Results.Result",
+        "MediaTypes": [
+          "application/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "Tags": [
+      "Wallets"
+    ]
+  }
+]

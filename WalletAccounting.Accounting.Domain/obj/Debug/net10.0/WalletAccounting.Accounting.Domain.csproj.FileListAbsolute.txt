@@ -1,0 +1,16 @@
+D:\My Project\WalletAccounting\WalletAccounting\WalletAccounting.Accounting.Domain\bin\Debug\net10.0\WalletAccounting.Accounting.Domain.deps.json
+D:\My Project\WalletAccounting\WalletAccounting\WalletAccounting.Accounting.Domain\bin\Debug\net10.0\WalletAccounting.Accounting.Domain.dll
+D:\My Project\WalletAccounting\WalletAccounting\WalletAccounting.Accounting.Domain\bin\Debug\net10.0\WalletAccounting.Accounting.Domain.pdb
+D:\My Project\WalletAccounting\WalletAccounting\WalletAccounting.Accounting.Domain\bin\Debug\net10.0\SharedKernel.Domain.dll
+D:\My Project\WalletAccounting\WalletAccounting\WalletAccounting.Accounting.Domain\bin\Debug\net10.0\SharedKernel.Domain.pdb
+D:\My Project\WalletAccounting\WalletAccounting\WalletAccounting.Accounting.Domain\obj\Debug\net10.0\WalletAccounting.Accounting.Domain.csproj.AssemblyReference.cache
+D:\My Project\WalletAccounting\WalletAccounting\WalletAccounting.Accounting.Domain\obj\Debug\net10.0\WalletAccounting.Accounting.Domain.GeneratedMSBuildEditorConfig.editorconfig
+D:\My Project\WalletAccounting\WalletAccounting\WalletAccounting.Accounting.Domain\obj\Debug\net10.0\WalletAccounting.Accounting.Domain.AssemblyInfoInputs.cache
+D:\My Project\WalletAccounting\WalletAccounting\WalletAccounting.Accounting.Domain\obj\Debug\net10.0\WalletAccounting.Accounting.Domain.AssemblyInfo.cs
+D:\My Project\WalletAccounting\WalletAccounting\WalletAccounting.Accounting.Domain\obj\Debug\net10.0\WalletAccounting.Accounting.Domain.csproj.CoreCompileInputs.cache
+D:\My Project\WalletAccounting\WalletAccounting\WalletAccounting.Accounting.Domain\obj\Debug\net10.0\WalletAccounting.Accounting.Domain.sourcelink.json
+D:\My Project\WalletAccounting\WalletAccounting\WalletAccounting.Accounting.Domain\obj\Debug\net10.0\WalletAc.07D318E1.Up2Date
+D:\My Project\WalletAccounting\WalletAccounting\WalletAccounting.Accounting.Domain\obj\Debug\net10.0\WalletAccounting.Accounting.Domain.dll
+D:\My Project\WalletAccounting\WalletAccounting\WalletAccounting.Accounting.Domain\obj\Debug\net10.0\refint\WalletAccounting.Accounting.Domain.dll
+D:\My Project\WalletAccounting\WalletAccounting\WalletAccounting.Accounting.Domain\obj\Debug\net10.0\WalletAccounting.Accounting.Domain.pdb
+D:\My Project\WalletAccounting\WalletAccounting\WalletAccounting.Accounting.Domain\obj\Debug\net10.0\ref\WalletAccounting.Accounting.Domain.dll

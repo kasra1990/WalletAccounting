@@ -1,0 +1,16 @@
+D:\My Project\WalletAccounting\WalletAccounting\SharedKernel.Application\bin\Debug\net10.0\SharedKernel.Application.deps.json
+D:\My Project\WalletAccounting\WalletAccounting\SharedKernel.Application\bin\Debug\net10.0\SharedKernel.Application.dll
+D:\My Project\WalletAccounting\WalletAccounting\SharedKernel.Application\bin\Debug\net10.0\SharedKernel.Application.pdb
+D:\My Project\WalletAccounting\WalletAccounting\SharedKernel.Application\bin\Debug\net10.0\SharedKernel.Domain.dll
+D:\My Project\WalletAccounting\WalletAccounting\SharedKernel.Application\bin\Debug\net10.0\SharedKernel.Domain.pdb
+D:\My Project\WalletAccounting\WalletAccounting\SharedKernel.Application\obj\Debug\net10.0\SharedKernel.Application.csproj.AssemblyReference.cache
+D:\My Project\WalletAccounting\WalletAccounting\SharedKernel.Application\obj\Debug\net10.0\SharedKernel.Application.GeneratedMSBuildEditorConfig.editorconfig
+D:\My Project\WalletAccounting\WalletAccounting\SharedKernel.Application\obj\Debug\net10.0\SharedKernel.Application.AssemblyInfoInputs.cache
+D:\My Project\WalletAccounting\WalletAccounting\SharedKernel.Application\obj\Debug\net10.0\SharedKernel.Application.AssemblyInfo.cs
+D:\My Project\WalletAccounting\WalletAccounting\SharedKernel.Application\obj\Debug\net10.0\SharedKernel.Application.csproj.CoreCompileInputs.cache
+D:\My Project\WalletAccounting\WalletAccounting\SharedKernel.Application\obj\Debug\net10.0\SharedKernel.Application.sourcelink.json
+D:\My Project\WalletAccounting\WalletAccounting\SharedKernel.Application\obj\Debug\net10.0\SharedKe.36922A9F.Up2Date
+D:\My Project\WalletAccounting\WalletAccounting\SharedKernel.Application\obj\Debug\net10.0\SharedKernel.Application.dll
+D:\My Project\WalletAccounting\WalletAccounting\SharedKernel.Application\obj\Debug\net10.0\refint\SharedKernel.Application.dll
+D:\My Project\WalletAccounting\WalletAccounting\SharedKernel.Application\obj\Debug\net10.0\SharedKernel.Application.pdb
+D:\My Project\WalletAccounting\WalletAccounting\SharedKernel.Application\obj\Debug\net10.0\ref\SharedKernel.Application.dll

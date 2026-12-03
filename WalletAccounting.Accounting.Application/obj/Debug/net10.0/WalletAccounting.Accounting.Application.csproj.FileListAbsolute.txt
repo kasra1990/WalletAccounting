@@ -1,0 +1,13 @@
+D:\My Project\WalletAccounting\WalletAccounting\WalletAccounting.Accounting.Application\bin\Debug\net10.0\WalletAccounting.Accounting.Application.deps.json
+D:\My Project\WalletAccounting\WalletAccounting\WalletAccounting.Accounting.Application\bin\Debug\net10.0\WalletAccounting.Accounting.Application.dll
+D:\My Project\WalletAccounting\WalletAccounting\WalletAccounting.Accounting.Application\bin\Debug\net10.0\WalletAccounting.Accounting.Application.pdb
+D:\My Project\WalletAccounting\WalletAccounting\WalletAccounting.Accounting.Application\obj\Debug\net10.0\WalletAccounting.Accounting.Application.GeneratedMSBuildEditorConfig.editorconfig
+D:\My Project\WalletAccounting\WalletAccounting\WalletAccounting.Accounting.Application\obj\Debug\net10.0\WalletAccounting.Accounting.Application.AssemblyInfoInputs.cache
+D:\My Project\WalletAccounting\WalletAccounting\WalletAccounting.Accounting.Application\obj\Debug\net10.0\WalletAccounting.Accounting.Application.AssemblyInfo.cs
+D:\My Project\WalletAccounting\WalletAccounting\WalletAccounting.Accounting.Application\obj\Debug\net10.0\WalletAccounting.Accounting.Application.csproj.CoreCompileInputs.cache
+D:\My Project\WalletAccounting\WalletAccounting\WalletAccounting.Accounting.Application\obj\Debug\net10.0\WalletAccounting.Accounting.Application.sourcelink.json
+D:\My Project\WalletAccounting\WalletAccounting\WalletAccounting.Accounting.Application\obj\Debug\net10.0\WalletAccounting.Accounting.Application.dll
+D:\My Project\WalletAccounting\WalletAccounting\WalletAccounting.Accounting.Application\obj\Debug\net10.0\refint\WalletAccounting.Accounting.Application.dll
+D:\My Project\WalletAccounting\WalletAccounting\WalletAccounting.Accounting.Application\obj\Debug\net10.0\WalletAccounting.Accounting.Application.pdb
+D:\My Project\WalletAccounting\WalletAccounting\WalletAccounting.Accounting.Application\obj\Debug\net10.0\ref\WalletAccounting.Accounting.Application.dll
+D:\My Project\WalletAccounting\WalletAccounting\WalletAccounting.Accounting.Application\obj\Debug\net10.0\WalletAc.A5AC2D4D.Up2Date

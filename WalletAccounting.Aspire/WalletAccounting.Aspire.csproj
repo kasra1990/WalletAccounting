@@ -1,0 +1,20 @@
+<Project Sdk="Aspire.AppHost.Sdk/13.4.6">
+
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <TargetFramework>net10.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <UserSecretsId>f94670a8-a65f-4f93-bb72-fe0b5f46c254</UserSecretsId>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <PackageReference Include="Aspire.Hosting.Seq" Version="13.6.4" />
+      <PackageReference Include="Aspire.Hosting.SqlServer" Version="13.6.4" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\WalletAccounitg.API\WalletAccounitg.API.csproj" />
+    </ItemGroup>
+
+</Project>

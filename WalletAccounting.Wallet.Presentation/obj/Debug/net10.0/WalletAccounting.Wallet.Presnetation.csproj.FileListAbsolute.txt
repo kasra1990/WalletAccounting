@@ -1,0 +1,12 @@
+D:\My Project\WalletAccounting\WalletAccounting\WalletAccounting.Wallet.Presnetation\bin\Debug\net10.0\WalletAccounting.Wallet.Presnetation.deps.json
+D:\My Project\WalletAccounting\WalletAccounting\WalletAccounting.Wallet.Presnetation\bin\Debug\net10.0\WalletAccounting.Wallet.Presnetation.dll
+D:\My Project\WalletAccounting\WalletAccounting\WalletAccounting.Wallet.Presnetation\bin\Debug\net10.0\WalletAccounting.Wallet.Presnetation.pdb
+D:\My Project\WalletAccounting\WalletAccounting\WalletAccounting.Wallet.Presnetation\obj\Debug\net10.0\WalletAccounting.Wallet.Presnetation.GeneratedMSBuildEditorConfig.editorconfig
+D:\My Project\WalletAccounting\WalletAccounting\WalletAccounting.Wallet.Presnetation\obj\Debug\net10.0\WalletAccounting.Wallet.Presnetation.AssemblyInfoInputs.cache
+D:\My Project\WalletAccounting\WalletAccounting\WalletAccounting.Wallet.Presnetation\obj\Debug\net10.0\WalletAccounting.Wallet.Presnetation.AssemblyInfo.cs
+D:\My Project\WalletAccounting\WalletAccounting\WalletAccounting.Wallet.Presnetation\obj\Debug\net10.0\WalletAccounting.Wallet.Presnetation.csproj.CoreCompileInputs.cache
+D:\My Project\WalletAccounting\WalletAccounting\WalletAccounting.Wallet.Presnetation\obj\Debug\net10.0\WalletAccounting.Wallet.Presnetation.sourcelink.json
+D:\My Project\WalletAccounting\WalletAccounting\WalletAccounting.Wallet.Presnetation\obj\Debug\net10.0\WalletAccounting.Wallet.Presnetation.dll
+D:\My Project\WalletAccounting\WalletAccounting\WalletAccounting.Wallet.Presnetation\obj\Debug\net10.0\refint\WalletAccounting.Wallet.Presnetation.dll
+D:\My Project\WalletAccounting\WalletAccounting\WalletAccounting.Wallet.Presnetation\obj\Debug\net10.0\WalletAccounting.Wallet.Presnetation.pdb
+D:\My Project\WalletAccounting\WalletAccounting\WalletAccounting.Wallet.Presnetation\obj\Debug\net10.0\ref\WalletAccounting.Wallet.Presnetation.dll

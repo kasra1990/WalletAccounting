@@ -1,0 +1,39 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "WalletAccounting.Accounting.Domain/1.0.0": {
+        "dependencies": {
+          "SharedKernel.Domain": "1.0.0"
+        },
+        "runtime": {
+          "WalletAccounting.Accounting.Domain.dll": {}
+        }
+      },
+      "SharedKernel.Domain/1.0.0": {
+        "runtime": {
+          "SharedKernel.Domain.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "WalletAccounting.Accounting.Domain/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "SharedKernel.Domain/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

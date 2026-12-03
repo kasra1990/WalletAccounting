@@ -1,0 +1,136 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\My Project\\WalletAccounting\\WalletAccounting\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{36F4254D-940B-AE23-9111-1E498D4AA2AF}|WalletAccounting.Accounting.Domain\\WalletAccounting.Accounting.Domain.csproj|d:\\my project\\walletaccounting\\walletaccounting\\walletaccounting.accounting.domain\\valueobjects\\accountid.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{36F4254D-940B-AE23-9111-1E498D4AA2AF}|WalletAccounting.Accounting.Domain\\WalletAccounting.Accounting.Domain.csproj|solutionrelative:walletaccounting.accounting.domain\\valueobjects\\accountid.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{36F4254D-940B-AE23-9111-1E498D4AA2AF}|WalletAccounting.Accounting.Domain\\WalletAccounting.Accounting.Domain.csproj|d:\\my project\\walletaccounting\\walletaccounting\\walletaccounting.accounting.domain\\valueobjects\\journalentryid.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{36F4254D-940B-AE23-9111-1E498D4AA2AF}|WalletAccounting.Accounting.Domain\\WalletAccounting.Accounting.Domain.csproj|solutionrelative:walletaccounting.accounting.domain\\valueobjects\\journalentryid.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{87613F57-E9C1-F55C-5205-1ADD91B177B1}|WalletAccounting.Aspire\\WalletAccounting.Aspire.csproj|d:\\my project\\walletaccounting\\walletaccounting\\walletaccounting.aspire\\apphost.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{87613F57-E9C1-F55C-5205-1ADD91B177B1}|WalletAccounting.Aspire\\WalletAccounting.Aspire.csproj|solutionrelative:walletaccounting.aspire\\apphost.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1FBC804E-3097-91A2-F51C-939788DBBB14}|WalletAccounting.Wallet.Domain\\WalletAccounting.Wallet.Domain.csproj|d:\\my project\\walletaccounting\\walletaccounting\\walletaccounting.wallet.domain\\wallets\\entities\\walletaggregate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1FBC804E-3097-91A2-F51C-939788DBBB14}|WalletAccounting.Wallet.Domain\\WalletAccounting.Wallet.Domain.csproj|solutionrelative:walletaccounting.wallet.domain\\wallets\\entities\\walletaggregate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1FBC804E-3097-91A2-F51C-939788DBBB14}|WalletAccounting.Wallet.Domain\\WalletAccounting.Wallet.Domain.csproj|d:\\my project\\walletaccounting\\walletaccounting\\walletaccounting.wallet.domain\\wallets\\valueobjects\\walletid.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1FBC804E-3097-91A2-F51C-939788DBBB14}|WalletAccounting.Wallet.Domain\\WalletAccounting.Wallet.Domain.csproj|solutionrelative:walletaccounting.wallet.domain\\wallets\\valueobjects\\walletid.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{36F4254D-940B-AE23-9111-1E498D4AA2AF}|WalletAccounting.Accounting.Domain\\WalletAccounting.Accounting.Domain.csproj|d:\\my project\\walletaccounting\\walletaccounting\\walletaccounting.accounting.domain\\enums\\accounttype.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{36F4254D-940B-AE23-9111-1E498D4AA2AF}|WalletAccounting.Accounting.Domain\\WalletAccounting.Accounting.Domain.csproj|solutionrelative:walletaccounting.accounting.domain\\enums\\accounttype.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{36F4254D-940B-AE23-9111-1E498D4AA2AF}|WalletAccounting.Accounting.Domain\\WalletAccounting.Accounting.Domain.csproj|d:\\my project\\walletaccounting\\walletaccounting\\walletaccounting.accounting.domain\\enums\\entrydirection.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{36F4254D-940B-AE23-9111-1E498D4AA2AF}|WalletAccounting.Accounting.Domain\\WalletAccounting.Accounting.Domain.csproj|solutionrelative:walletaccounting.accounting.domain\\enums\\entrydirection.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "JournalEntryId.cs",
+              "DocumentMoniker": "D:\\My Project\\WalletAccounting\\WalletAccounting\\WalletAccounting.Accounting.Domain\\ValueObjects\\JournalEntryId.cs",
+              "RelativeDocumentMoniker": "WalletAccounting.Accounting.Domain\\ValueObjects\\JournalEntryId.cs",
+              "ToolTip": "D:\\My Project\\WalletAccounting\\WalletAccounting\\WalletAccounting.Accounting.Domain\\ValueObjects\\JournalEntryId.cs",
+              "RelativeToolTip": "WalletAccounting.Accounting.Domain\\ValueObjects\\JournalEntryId.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-10T20:00:43.971Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "AppHost.cs",
+              "DocumentMoniker": "D:\\My Project\\WalletAccounting\\WalletAccounting\\WalletAccounting.Aspire\\AppHost.cs",
+              "RelativeDocumentMoniker": "WalletAccounting.Aspire\\AppHost.cs",
+              "ToolTip": "D:\\My Project\\WalletAccounting\\WalletAccounting\\WalletAccounting.Aspire\\AppHost.cs",
+              "RelativeToolTip": "WalletAccounting.Aspire\\AppHost.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-10T19:52:52.635Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "WalletAggregate.cs",
+              "DocumentMoniker": "D:\\My Project\\WalletAccounting\\WalletAccounting\\WalletAccounting.Wallet.Domain\\Wallets\\Entities\\WalletAggregate.cs",
+              "RelativeDocumentMoniker": "WalletAccounting.Wallet.Domain\\Wallets\\Entities\\WalletAggregate.cs",
+              "ToolTip": "D:\\My Project\\WalletAccounting\\WalletAccounting\\WalletAccounting.Wallet.Domain\\Wallets\\Entities\\WalletAggregate.cs",
+              "RelativeToolTip": "WalletAccounting.Wallet.Domain\\Wallets\\Entities\\WalletAggregate.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAA4wBAAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-10T19:52:03.275Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "WalletId.cs",
+              "DocumentMoniker": "D:\\My Project\\WalletAccounting\\WalletAccounting\\WalletAccounting.Wallet.Domain\\Wallets\\ValueObjects\\WalletId.cs",
+              "RelativeDocumentMoniker": "WalletAccounting.Wallet.Domain\\Wallets\\ValueObjects\\WalletId.cs",
+              "ToolTip": "D:\\My Project\\WalletAccounting\\WalletAccounting\\WalletAccounting.Wallet.Domain\\Wallets\\ValueObjects\\WalletId.cs",
+              "RelativeToolTip": "WalletAccounting.Wallet.Domain\\Wallets\\ValueObjects\\WalletId.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAADwvxAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-06T11:34:55.524Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "AccountId.cs",
+              "DocumentMoniker": "D:\\My Project\\WalletAccounting\\WalletAccounting\\WalletAccounting.Accounting.Domain\\ValueObjects\\AccountId.cs",
+              "RelativeDocumentMoniker": "WalletAccounting.Accounting.Domain\\ValueObjects\\AccountId.cs",
+              "ToolTip": "D:\\My Project\\WalletAccounting\\WalletAccounting\\WalletAccounting.Accounting.Domain\\ValueObjects\\AccountId.cs",
+              "RelativeToolTip": "WalletAccounting.Accounting.Domain\\ValueObjects\\AccountId.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAA4wBAAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-06T11:43:43.272Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "EntryDirection.cs",
+              "DocumentMoniker": "D:\\My Project\\WalletAccounting\\WalletAccounting\\WalletAccounting.Accounting.Domain\\Enums\\EntryDirection.cs",
+              "RelativeDocumentMoniker": "WalletAccounting.Accounting.Domain\\Enums\\EntryDirection.cs",
+              "ToolTip": "D:\\My Project\\WalletAccounting\\WalletAccounting\\WalletAccounting.Accounting.Domain\\Enums\\EntryDirection.cs",
+              "RelativeToolTip": "WalletAccounting.Accounting.Domain\\Enums\\EntryDirection.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-06T11:31:23.125Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "AccountType.cs",
+              "DocumentMoniker": "D:\\My Project\\WalletAccounting\\WalletAccounting\\WalletAccounting.Accounting.Domain\\Enums\\AccountType.cs",
+              "RelativeDocumentMoniker": "WalletAccounting.Accounting.Domain\\Enums\\AccountType.cs",
+              "ToolTip": "D:\\My Project\\WalletAccounting\\WalletAccounting\\WalletAccounting.Accounting.Domain\\Enums\\AccountType.cs",
+              "RelativeToolTip": "WalletAccounting.Accounting.Domain\\Enums\\AccountType.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAuwAkAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-06T10:38:51.643Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

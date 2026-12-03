@@ -1,0 +1,10 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\WalletAccounting.Wallet.Domain",
+    "\\WalletAccounting.Wallet.Domain\\Wallets",
+    "\\WalletAccounting.Wallet.Domain\\Wallets\\Entities"
+  ],
+  "SelectedNode": "\\WalletAccounting.Wallet.Domain\\Wallets\\Entities\\WalletAggregate.cs",
+  "PreviewInSolutionExplorer": false
+}
