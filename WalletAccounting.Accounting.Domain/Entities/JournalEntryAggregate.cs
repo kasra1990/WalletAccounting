@@ -1,10 +1,14 @@
 ﻿using SharedKernel.Domain.Abstractions;
 using SharedKernel.Domain.Primitives;
 using SharedKernel.Domain.Results;
+using SharedKernel.Domain.Rules.Domain;
 using SharedKernel.Domain.Rules.Invariant;
 using SharedKernel.Domain.ValueObjects;
 using WalletAccounting.Accounting.Domain.Enums;
+using WalletAccounting.Accounting.Domain.Errors;
 using WalletAccounting.Accounting.Domain.Events;
+using WalletAccounting.Accounting.Domain.Rules.Business;
+using WalletAccounting.Accounting.Domain.Rules.Transitions;
 using WalletAccounting.Accounting.Domain.ValueObjects;
 
 namespace WalletAccounting.Accounting.Domain.Entities;
@@ -12,12 +16,14 @@ namespace WalletAccounting.Accounting.Domain.Entities;
 internal sealed class JournalEntryAggregate : AggregateRoot<JournalEntryId>
 {
     public string ReferenceNumber { get; private set; } = null!;
+    public CurrencyCode Currency { get; private set; }
+
     public string Description { get; private set; } = null!;
     public DateTime PostedOnUtc { get; private set; }
     public bool IsPosted { get; private set; }
 
-    private readonly List<JournalEntryLine> _lines = [];
-    public IReadOnlyCollection<JournalEntryLine> Lines => _lines.AsReadOnly();
+    private readonly List<JournalEntryLineEntity> _lines = [];
+    public IReadOnlyCollection<JournalEntryLineEntity> Lines => _lines.AsReadOnly();
 
     // For EF Core
     private JournalEntryAggregate()
@@ -28,6 +34,7 @@ internal sealed class JournalEntryAggregate : AggregateRoot<JournalEntryId>
     public static JournalEntryAggregate Create(
         JournalEntryId journalEntryId,
         string referenceNumber,
+        CurrencyCode currency,
         string description,
         DateTime postedOnUtc)
     {
@@ -35,6 +42,7 @@ internal sealed class JournalEntryAggregate : AggregateRoot<JournalEntryId>
         journalEntry.RaiseEvent(new JournalEntryCreatedDomainEvent(
             journalEntryId,
             referenceNumber,
+            currency,
             description,
             postedOnUtc,
             false,
@@ -43,58 +51,50 @@ internal sealed class JournalEntryAggregate : AggregateRoot<JournalEntryId>
         return journalEntry;
     }
 
-    public void AddLine(AccountId accountId, Money amount, EntryDirection direction, string? description = null)
+    public Result AddLine(
+        AccountId accountId,
+        Money amount,
+        EntryDirection direction,
+        string? description = null)
     {
-        // ValidationChain
-        //     .For((IsPosted))
-        //     .Ensure()
-        if (IsPosted)
-            throw new InvalidOperationException("Cannot modify a posted journal entry.");
-
-        if (amount is not { IsPositive: true })
-            throw new ArgumentException("Line amount must be positive.", nameof(amount));
-
-        // بررسی یکسان بودن ارز در صورت نیاز (اگر سیستم چند ارزی است)
-
-        var line = new JournalEntryLine(
-            Guid.NewGuid(),
-            accountId,
-            amount,
-            direction,
-            description);
-
-        _lines.Add(line);
+        return ValidationChain
+            .For((accountId, amount))
+            .Ensure(v => v.amount.IsPositive, AccountErrors.JournalEntry.LineAmountMustBePositive)
+            .Bind(_ => DomainRuleChain
+                .For(this)
+                .Transition(new CurrencyMustMatchRule(amount.CurrencyCode))
+                .EnsureValid()
+            ).Tap(_ => RaiseEvent(new JournalEntryAddLineDomainEvent(
+                Id,
+                accountId,
+                amount.Amount,
+                amount.CurrencyCode.Value,
+                direction,
+                description,
+                Version + 1))
+            );
     }
 
-    // public void Post()
-    // {
-    //     if (IsPosted)
-    //         throw new InvalidOperationException("Journal entry is already posted.");
-    //
-    //     if (_lines.Count < 2)
-    //         throw new InvalidOperationException("A journal entry must have at least two lines.");
-    //
-    //     // بررسی قانون تراز (مجموع بدهکاران == مجموع بستانکاران)
-    //     var totalDebits = _lines
-    //         .Where(l => l.Direction == EntryDirection.Debit)
-    //         .Sum(l => l.Amount.Amount); // فرض بر این است که Amount یک Value Object با پراپرتی decimal Amount است
-    //
-    //     var totalCredits = _lines
-    //         .Where(l => l.Direction == EntryDirection.Credit)
-    //         .Sum(l => l.Amount.Amount);
-    //
-    //     if (totalDebits != totalCredits)
-    //         throw new InvalidOperationException(
-    //             $"Journal entry is not balanced. Total Debits: {totalDebits}, Total Credits: {totalCredits}");
-    //
-    //     IsPosted = true;
-    //
-    //     // انتشار Domain Event مربوط به ثبت سند (مثلاً JournalEntryPostedDomainEvent)
-    // }
+    public Result Post(DateTime postedOnUtc)
+    {
+        return ValidationChain
+            .For(this)
+            .Ensure(v => !v.IsPosted, AccountErrors.JournalEntry.AlreadyPosted)
+            .Ensure(v => v._lines.Count >= 2, AccountErrors.JournalEntry.AtLeastTwoLinesRequired)
+            .Bind(_ => DomainRuleChain
+                .For(this)
+                .Business(new JournalEntryMustBeBalancedRule())
+                .EnsureValid()
+            ).Tap(_ => RaiseEvent(new JournalEntryPostedDomainEvent(
+                Id,
+                postedOnUtc,
+                Version + 1)));
+    }
 
     public override Result EnsureInvariants() =>
         InvariantChain
             .For(this)
+            .IncludeNested(_lines.ToArray())
             .EnsureValid();
 
 
@@ -105,8 +105,23 @@ internal sealed class JournalEntryAggregate : AggregateRoot<JournalEntryId>
             case JournalEntryCreatedDomainEvent e:
                 ReferenceNumber = e.ReferenceNumber;
                 Description = e.Description;
+                Currency = e.Currency;
                 PostedOnUtc = e.PostedOnUtc;
                 IsPosted = e.IsPosted;
+                break;
+            case JournalEntryAddLineDomainEvent e:
+                var amount = Money.Create(e.Amount, Currency).Value;
+                _lines.Add(JournalEntryLineEntity.Create(
+                    e.AccountId,
+                    amount,
+                    e.Direction,
+                    e.Description
+                ));
+                break;
+            case JournalEntryPostedDomainEvent e:
+                IsPosted = true;
+                PostedOnUtc = e.PostedOnUtc;
+                Version = e.AggregateVersion;
                 break;
         }
     }

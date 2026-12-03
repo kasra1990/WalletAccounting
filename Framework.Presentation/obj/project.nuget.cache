@@ -1,21 +1,11 @@
 {
   "version": 2,
-  "dgSpecHash": "0sMmvYxFOak=",
+  "dgSpecHash": "VdzXIWyPVyA=",
   "success": true,
   "projectFilePath": "D:\\My Project\\WalletAccounting\\WalletAccounting\\Framework.Presentation\\Framework.Presentation.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\LOQ\\.nuget\\packages\\fluentvalidation\\12.2.0\\fluentvalidation.12.2.0.nupkg.sha512",
     "C:\\Users\\LOQ\\.nuget\\packages\\fluentvalidation.dependencyinjectionextensions\\12.2.0\\fluentvalidation.dependencyinjectionextensions.12.2.0.nupkg.sha512"
   ],
-  "logs": [
-    {
-      "code": "NU1900",
-      "level": "Warning",
-      "message": "Error occurred while getting package vulnerability data: Unable to load the service index for source https://api.nuget.org/v3/index.json.",
-      "projectPath": "D:\\My Project\\WalletAccounting\\WalletAccounting\\Framework.Presentation\\Framework.Presentation.csproj",
-      "warningLevel": 1,
-      "filePath": "D:\\My Project\\WalletAccounting\\WalletAccounting\\Framework.Presentation\\Framework.Presentation.csproj",
-      "targetGraphs": []
-    }
-  ]
+  "logs": []
 }

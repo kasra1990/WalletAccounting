@@ -1,4 +1,6 @@
 ﻿using SharedKernel.Domain.Primitives;
+using SharedKernel.Domain.ValueObjects;
+using WalletAccounting.Accounting.Domain.Enums;
 using WalletAccounting.Accounting.Domain.ValueObjects;
 
 namespace WalletAccounting.Accounting.Domain.Events;
@@ -6,10 +8,28 @@ namespace WalletAccounting.Accounting.Domain.Events;
 internal sealed record JournalEntryCreatedDomainEvent(
     JournalEntryId JournalEntryId,
     string ReferenceNumber,
+    CurrencyCode Currency,
     string Description,
     DateTime PostedOnUtc,
     bool IsPosted,
     int AggregateVersion) : DomainEvent(JournalEntryId, AggregateVersion);
+
+
+internal sealed record JournalEntryAddLineDomainEvent(
+    JournalEntryId JournalEntryId,
+    AccountId AccountId,
+    decimal Amount,
+    string CurrencyCode,
+    EntryDirection Direction,
+    string? Description,
+    int AggregateVersion
+) : DomainEvent(JournalEntryId, AggregateVersion);
+
+internal sealed record JournalEntryPostedDomainEvent(
+    JournalEntryId JournalEntryId,
+    DateTime PostedOnUtc,
+    int AggregateVersion
+) : DomainEvent(JournalEntryId, AggregateVersion);
 
 // internal sealed record WalletActivatedDomainEvent(
 //     WalletId WalletId,
