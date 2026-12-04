@@ -11,6 +11,7 @@ internal sealed class WalletWriteDbContext(DbContextOptions<WalletWriteDbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        modelBuilder.HasDefaultSchema("Wallet");
         modelBuilder.ApplyConfigurationsFromAssembly(AssemblyReference.Assembly);
         base.OnModelCreating(modelBuilder);
     }

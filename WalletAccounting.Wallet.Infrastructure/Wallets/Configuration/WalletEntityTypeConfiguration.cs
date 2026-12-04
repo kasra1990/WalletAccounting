@@ -10,7 +10,7 @@ internal class WalletEntityTypeConfiguration : IEntityTypeConfiguration<WalletAg
 {
     public void Configure(EntityTypeBuilder<WalletAggregate> builder)
     {
-        builder.ToTable("Wallets", schema: "Wallet");
+        builder.ToTable("Wallets");
 
         builder.HasKey(p => p.Id);
 
@@ -78,9 +78,9 @@ internal class WalletEntityTypeConfiguration : IEntityTypeConfiguration<WalletAg
                 .IsRequired();
         });
 
-     
-        builder.Property(p => p.RowVersion)
-            .IsRowVersion()
+        
+        // Optimistic Concurrency
+        builder.Property(p => p.Version)
             .IsConcurrencyToken();
 
 

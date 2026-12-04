@@ -22,7 +22,6 @@ internal class WalletAggregate : AuditableAggregateRoot<WalletId>
     public Money HeldBalance { get; private set; }
     public WalletStatus Status { get; private set; }
     public DateTime? ClosedOnUtc { get; private set; }
-    public byte[] RowVersion { get; private set; }
 
     private readonly List<WalletTransactionEntity> _transactions = [];
     public IReadOnlyCollection<WalletTransactionEntity> Transactions => _transactions.AsReadOnly();
@@ -243,6 +242,7 @@ internal class WalletAggregate : AuditableAggregateRoot<WalletId>
                 HeldBalance = Money.Zero(Currency);
                 Status = WalletStatus.Active;
                 CreatedOnUtc = e.CreatedOnUtc;
+                Version = e.AggregateVersion;
                 break;
 
             case WalletDepositedDomainEvent e:
@@ -250,7 +250,7 @@ internal class WalletAggregate : AuditableAggregateRoot<WalletId>
                 var depositAmount = Money.Create(e.Amount, Currency).Value;
                 var balanceBeforeDeposit = AvailableBalance;
                 AvailableBalance += depositAmount;
-
+                Version = e.AggregateVersion;
                 _transactions.Add(WalletTransactionEntity.Completed(
                     e.WalletId,
                     WalletTransactionType.Deposit,
@@ -265,7 +265,7 @@ internal class WalletAggregate : AuditableAggregateRoot<WalletId>
                 var withdrawAmount = Money.Create(e.Amount, Currency).Value;
                 var balanceBeforeWithdraw = AvailableBalance;
                 AvailableBalance -= withdrawAmount;
-
+                Version = e.AggregateVersion;
                 _transactions.Add(WalletTransactionEntity.Completed(
                     e.WalletId,
                     WalletTransactionType.Withdrawal,
@@ -280,7 +280,7 @@ internal class WalletAggregate : AuditableAggregateRoot<WalletId>
                 var debitAmount = Money.Create(e.Amount, Currency).Value;
                 var balanceBeforeDebit = AvailableBalance;
                 AvailableBalance -= debitAmount;
-
+                Version = e.AggregateVersion;
                 _transactions.Add(WalletTransactionEntity.Completed(
                     e.WalletId,
                     WalletTransactionType.TransferOut,
@@ -295,7 +295,7 @@ internal class WalletAggregate : AuditableAggregateRoot<WalletId>
                 var creditAmount = Money.Create(e.Amount, Currency).Value;
                 var balanceBeforeCredit = AvailableBalance;
                 AvailableBalance += creditAmount;
-
+                Version = e.AggregateVersion;
                 _transactions.Add(WalletTransactionEntity.Completed(
                     e.WalletId,
                     WalletTransactionType.TransferIn,
@@ -309,7 +309,7 @@ internal class WalletAggregate : AuditableAggregateRoot<WalletId>
             case WalletHoldPlacedDomainEvent e:
                 var holdAmount = Money.Create(e.Amount, Currency).Value;
                 var balanceBeforeHold = AvailableBalance;
-
+                Version = e.AggregateVersion;
                 AvailableBalance -= holdAmount;
                 HeldBalance += holdAmount;
 
@@ -334,7 +334,7 @@ internal class WalletAggregate : AuditableAggregateRoot<WalletId>
             case WalletHoldReleasedDomainEvent e:
                 var targetHold = _holds.First(h => h.Id == e.HoldId);
                 var balanceBeforeRelease = AvailableBalance;
-
+                Version = e.AggregateVersion;
                 targetHold.Release(e.ReleasedOnUtc);
                 HeldBalance -= targetHold.Amount;
                 AvailableBalance += targetHold.Amount;
@@ -351,14 +351,17 @@ internal class WalletAggregate : AuditableAggregateRoot<WalletId>
 
             case WalletClosedDomainEvent e:
                 Status = WalletStatus.Closed;
+                Version = e.AggregateVersion;
                 ClosedOnUtc = e.ClosedOnUtc;
                 break;
 
-            case WalletSuspendedDomainEvent:
+            case WalletSuspendedDomainEvent e:
                 Status = WalletStatus.Suspended;
+                Version = e.AggregateVersion;
                 break;
 
-            case WalletActivatedDomainEvent:
+            case WalletActivatedDomainEvent e:
+                Version = e.AggregateVersion;
                 Status = WalletStatus.Active;
                 break;
 

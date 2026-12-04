@@ -19,7 +19,7 @@
     <Project Path="WalletAccounting.Accounting.Application.Contract/WalletAccounting.Accounting.Application.Contract.csproj" />
     <Project Path="WalletAccounting.Accounting.Application/WalletAccounting.Accounting.Application.csproj" />
     <Project Path="WalletAccounting.Accounting.Domain/WalletAccounting.Accounting.Domain.csproj" />
-    <Project Path="WalletAccounting.Accounting.Infrastracture/WalletAccounting.Accounting.Infrastracture.csproj" />
+    <Project Path="WalletAccounting.Accounting.Infrastructure/WalletAccounting.Accounting.Infrastructure.csproj" />
     <Project Path="WalletAccounting.Accounting.Presentation/WalletAccounting.Accounting.Presentation.csproj" />
   </Folder>
   <Folder Name="/Modules/Identity/" />

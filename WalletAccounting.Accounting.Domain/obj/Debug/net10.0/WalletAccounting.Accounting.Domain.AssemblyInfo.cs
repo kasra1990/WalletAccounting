@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("WalletAccounting.Accounting.Domain")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+045cf0038d65c60ef3a0cec0de8a1aaf1128e039")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0c356ec562fbfa7db8f9b79242cd822ecf258eae")]
 [assembly: System.Reflection.AssemblyProductAttribute("WalletAccounting.Accounting.Domain")]
 [assembly: System.Reflection.AssemblyTitleAttribute("WalletAccounting.Accounting.Domain")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

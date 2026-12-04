@@ -10,7 +10,7 @@ internal sealed class WalletTransactionEntityTypeConfiguration:IEntityTypeConfig
 {
     public void Configure(EntityTypeBuilder<WalletTransactionEntity> builder)
     {
-        builder.ToTable("WalletTransactions", "wallet");
+        builder.ToTable("WalletTransactions");
         
         builder.HasKey(t => t.Id);
         builder.Property(t => t.Id).ValueGeneratedNever();

@@ -18,7 +18,7 @@ public abstract class AggregateRoot<TId> : EntityBase<TId>, IAggregateRoot
     public void ClearDomainEvents() => _domainEvents.Clear();
 
     /// <summary>Tracks how many events have been applied to this aggregate instance.</summary>
-    protected int Version { get; set; }
+    public int Version { get; protected set; }
 
     /// <summary>Applies an event to this aggregate; each derived aggregate defines its own state changes.</summary>
     /// <param name="@event">The event whose state change must be applied.</param>

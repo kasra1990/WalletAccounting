@@ -1403,6 +1403,34 @@
           "bin/placeholder/SharedKernel.Domain.dll": {}
         }
       },
+      "WalletAccounting.Accounting.Domain/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "dependencies": {
+          "SharedKernel.Domain": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/WalletAccounting.Accounting.Domain.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/WalletAccounting.Accounting.Domain.dll": {}
+        }
+      },
+      "WalletAccounting.Accounting.Infrastructure/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "dependencies": {
+          "Framework.Infrastructure": "1.0.0",
+          "Microsoft.EntityFrameworkCore.SqlServer": "10.0.14",
+          "WalletAccounting.Accounting.Domain": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/WalletAccounting.Accounting.Infrastructure.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/WalletAccounting.Accounting.Infrastructure.dll": {}
+        }
+      },
       "WalletAccounting.Wallet.Application/1.0.0": {
         "type": "project",
         "framework": ".NETCoreApp,Version=v10.0",
@@ -3932,6 +3960,16 @@
       "path": "../SharedKernel.Domain/SharedKernel.Domain.csproj",
       "msbuildProject": "../SharedKernel.Domain/SharedKernel.Domain.csproj"
     },
+    "WalletAccounting.Accounting.Domain/1.0.0": {
+      "type": "project",
+      "path": "../WalletAccounting.Accounting.Domain/WalletAccounting.Accounting.Domain.csproj",
+      "msbuildProject": "../WalletAccounting.Accounting.Domain/WalletAccounting.Accounting.Domain.csproj"
+    },
+    "WalletAccounting.Accounting.Infrastructure/1.0.0": {
+      "type": "project",
+      "path": "../WalletAccounting.Accounting.Infrastructure/WalletAccounting.Accounting.Infrastructure.csproj",
+      "msbuildProject": "../WalletAccounting.Accounting.Infrastructure/WalletAccounting.Accounting.Infrastructure.csproj"
+    },
     "WalletAccounting.Wallet.Application/1.0.0": {
       "type": "project",
       "path": "../WalletAccounting.Wallet.Application/WalletAccounting.Wallet.Application.csproj",
@@ -3963,6 +4001,7 @@
       "Microsoft.AspNetCore.OpenApi >= 10.0.14",
       "Microsoft.EntityFrameworkCore.Design >= 10.0.14",
       "Scalar.AspNetCore >= 2.19.0",
+      "WalletAccounting.Accounting.Infrastructure >= 1.0.0",
       "WalletAccounting.Wallet.Application.Contract >= 1.0.0",
       "WalletAccounting.Wallet.Infrastructure >= 1.0.0",
       "WalletAccounting.Wallet.Presentation >= 1.0.0"
@@ -4002,6 +4041,9 @@
           "framework": "net10.0",
           "targetAlias": "net10.0",
           "projectReferences": {
+            "D:\\My Project\\WalletAccounting\\WalletAccounting\\WalletAccounting.Accounting.Infrastructure\\WalletAccounting.Accounting.Infrastructure.csproj": {
+              "projectPath": "D:\\My Project\\WalletAccounting\\WalletAccounting\\WalletAccounting.Accounting.Infrastructure\\WalletAccounting.Accounting.Infrastructure.csproj"
+            },
             "D:\\My Project\\WalletAccounting\\WalletAccounting\\WalletAccounting.Wallet.Application.Contract\\WalletAccounting.Wallet.Application.Contract.csproj": {
               "projectPath": "D:\\My Project\\WalletAccounting\\WalletAccounting\\WalletAccounting.Wallet.Application.Contract\\WalletAccounting.Wallet.Application.Contract.csproj"
             },

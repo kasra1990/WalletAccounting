@@ -17,6 +17,7 @@
     </ItemGroup>
 
     <ItemGroup>
+      <ProjectReference Include="..\WalletAccounting.Accounting.Infrastructure\WalletAccounting.Accounting.Infrastructure.csproj" />
       <ProjectReference Include="..\WalletAccounting.Wallet.Application.Contract\WalletAccounting.Wallet.Application.Contract.csproj" />
       <ProjectReference Include="..\WalletAccounting.Wallet.Infrastructure\WalletAccounting.Wallet.Infrastructure.csproj" />
       <ProjectReference Include="..\WalletAccounting.Wallet.Presentation\WalletAccounting.Wallet.Presentation.csproj" />

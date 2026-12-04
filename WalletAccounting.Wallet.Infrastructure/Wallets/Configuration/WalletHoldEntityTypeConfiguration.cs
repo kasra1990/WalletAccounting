@@ -11,7 +11,7 @@ internal sealed class WalletHoldEntityTypeConfiguration:IEntityTypeConfiguration
     public void Configure(EntityTypeBuilder<WalletHoldEntity> builder)
     {
 
-        builder.ToTable("WalletHolds", schema: "wallet");
+        builder.ToTable("WalletHolds");
 
         builder.HasKey(h => h.Id);
         

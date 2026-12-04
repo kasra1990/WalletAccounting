@@ -82,10 +82,12 @@ internal sealed class AccountAggregate : AggregateRoot<AccountId>
 
             case AccountDeactivatedDomainEvent e:
                 IsActive = false;
+                Version = e.AggregateVersion;
                 break;
 
             case AccountActivatedDomainEvent e:
                 IsActive = true;
+                Version = e.AggregateVersion;
                 break;
         }
     }
